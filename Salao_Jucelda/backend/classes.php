@@ -1,5 +1,8 @@
 <?php
 #especificar quais DateTime são date ou time (kkkkk)
+
+# Retirar as PK das classes
+
 class anamnese {
     public int $pk_anamnese; #i
     public int $fk_cliente; #i
@@ -31,7 +34,6 @@ class servico {
 }
 
 class produtos{
-    public int $pk_produto; #i
     public string $nome_produto; #i
     public float $preco; #i
     public int $quantidade; #i
@@ -78,14 +80,13 @@ class cobranca {
 }
 
 class despesa {
-    public int $pk_despesa; #i
     public string $tipo_despesa; #i
     public bool $pago; #i
     public int $fk_produto; #i
     public float $valor_produto; #i
     public string $categoria; #i
-    public DateTime $data_inicio; #i #pegar só a data
-    public DateTime $data_fim; #i #pegar só a data
+    public DateTime $data_criacao; #i #pegar só a data
+    public DateTime $data_pagamento; #i #pegar só a data
 }
 
 class servico_agendamento {

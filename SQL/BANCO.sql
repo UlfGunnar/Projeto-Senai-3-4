@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS despesa (
 	pk_despesa INT AUTO_INCREMENT PRIMARY KEY,
     tipo_despesa ENUM('DF', 'DR', 'DP') NOT NULL, --DF = Despesa Fixa, DR = Despesa Regular, DP = Despesa Parcelada
     pago BOOLEAN DEFAULT FALSE NOT NULL,
-    fk_produto INT NOT NULL,
+    fk_produto INT NOT NULL, -- retirar este NOT NULL, nem toda despesa vai vir de um produto
     valor_despesa DECIMAL(10,2) NOT NULL, 
     data_criacao DATE NOT NULL,
     data_pagamento DATE NOT NULL,

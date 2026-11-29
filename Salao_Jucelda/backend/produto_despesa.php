@@ -22,7 +22,9 @@
     $res_quantidade_produto = tratamento_quantidade_produto($quantidade_produto);
 
     if ($res_tipo_despesa == true and $res_valor_despesa == true and $res_data_criacao == true) {
-        $despesa = new despesa();
+        $despesa = new despesa(
+            
+        );
         salvarDespesaDAO($despesa);
     }
 

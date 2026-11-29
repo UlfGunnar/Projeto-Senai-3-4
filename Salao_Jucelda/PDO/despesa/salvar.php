@@ -8,8 +8,8 @@ function salvarDespesaDAO(PDO $pdo, $dados): bool
                 pago,
                 fk_produto,
                 valor_despesa,
-                data_inicio,
-                data_fim,
+                data_criacao,
+                data_pagamento,
             )
             VALUES (?, ?, ?, ?, ?, ?, ?)";
 
@@ -20,8 +20,8 @@ function salvarDespesaDAO(PDO $pdo, $dados): bool
         $dados['pago'],
         $dados['fk_produto'],
         $dados['valor_despesa'],
-        $dados['data_inicio'],
-        $dados['data_fim']
+        $dados['data_criacao'],
+        $dados['data_pagamento']
     ]);
 }
 ?>
