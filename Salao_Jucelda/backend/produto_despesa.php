@@ -21,15 +21,27 @@
     $res_preco_produto = tratamento_preco_produto($preco_produto);
     $res_quantidade_produto = tratamento_quantidade_produto($quantidade_produto);
 
-    if ($res_tipo_despesa == true and $res_valor_despesa == true and $res_data_criacao == true) {
-        $despesa = new despesa(
-            
-        );
+    if ($res_nome_produto and $res_preco_produto and $res_quantidade_produto ) {
+        $produto = new produtos();
+        $produto->nome_produto = $nome_produto;
+        $produto->preco = (float) $preco_produto;
+        $produto->quantidade = (int) $quantidade_produto;
+
+        $id_produto = salvarProdutosDAO($produto);
+    }
+
+    if ($res_tipo_despesa and $res_valor_despesa and $res_data_criacao) {
+        $despesa = new despesa();
+        $despesa->tipo_despesa  = $tipo_despesa;
+        $despesa->valor_produto = (float) $valor_despesa;
+        $despesa->data_criacao  = new DateTime($data_criacao);
+
+        if ($id_produto) {
+            $despesa->$fk_produto = (int) $id_produto;
+        }
+
         salvarDespesaDAO($despesa);
     }
 
-    if ($res_nome_produto == true and $res_preco_produto == true and $res_quantidade_produto == true) {
-        $produto = new produtos();
-        salvarProdutosDAO($produto);
-    }
+    
 ?>
