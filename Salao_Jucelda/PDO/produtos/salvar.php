@@ -1,8 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
-
-function salvarProdutosDAO(PDO $pdo, array $dados): int|false
+function salvarProdutosDAO(PDO $pdo, produtos $produto): int|false
 {
     $sql = "INSERT INTO produtos (
                 nome_produto,
@@ -14,9 +12,9 @@ function salvarProdutosDAO(PDO $pdo, array $dados): int|false
     $stmt = $pdo->prepare($sql);
 
     if ($stmt->execute([
-        $dados['nome_produto'],
-        $dados['preco'],
-        $dados['quantidade']
+        $produto->nome_produto,
+        $produto->preco,
+        $produto->quantidade,
     ])) {
         return (int) $pdo->lastInsertId();
     }

@@ -1,52 +1,36 @@
-<?php 
+<?php
     /*
         * tipo_despesa:
-            - Testar se é nulo ou uma string vazia
-            - Se o dado é igual ao que pode ser selecionado
-        
+            - tem que ser exatamente DF, DR ou DP (ENUM do banco)
+
         * valor_despesa:
-            - se o valor é número ou não está nulo
-            - se o valor não é x <= 0
-            
+            - tem que ser número e maior que 0
+
         * data_criacao:
-            - se o valor não é nulo
+            - tem que ser uma data válida no formato Y-m-d (o que o input type="date" envia)
     */
 
     function tratamento_tipo_despesa($tipo_despesa): bool {
-        if ($tipo_despesa == null or $tipo_despesa == "" or $tipo_despesa == false) {
-            $resultado = false;
-        }
-        else if (in_array($tipo_despesa, ['DF', 'DR', 'DP'], true)) {
-            $resultado = false;
-        }
-
-        $resultado = true;
-
-        return $resultado;
+        return is_string($tipo_despesa)
+            && in_array($tipo_despesa, ['DF', 'DR', 'DP'], true);
     }
 
     function tratamento_valor_despesa($valor_despesa): bool {
-        $valor_despesa = filter_var($valor_despesa, FILTER_VALIDATE_FLOAT);
-        $resultado = true;
-
-        if($valor_despesa == false) {
-            $resultado = false;
+        if (!is_string($valor_despesa)) {
+            return false;
         }
 
-        else if ($valor_despesa <= 0) {
-            $resultado = false;
-        }
+        $valor = filter_var(str_replace(',', '.', $valor_despesa), FILTER_VALIDATE_FLOAT);
 
-        return $resultado;
+        return $valor !== false && $valor > 0;
     }
 
-    function tratamento_data_criacao($data_criacao) {
-        $resultado = true;
-
-        if($data_criacao == "" or $data_criacao == false) {
-            $resultado = false;
+    function tratamento_data_criacao($data_criacao): bool {
+        if (!is_string($data_criacao)) {
+            return false;
         }
 
-        return $resultado;
+        $data = DateTime::createFromFormat('Y-m-d', $data_criacao);
+
+        return $data !== false && $data->format('Y-m-d') === $data_criacao;
     }
-?>

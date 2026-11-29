@@ -1,56 +1,41 @@
 <?php
     /*
         $nome_produto
-            - se o valor é um caracter e te mais de 1 letra
+            - string com pelo menos 2 caracteres (e no máximo 100, tamanho da coluna)
 
         $preco_produto
-            - se o valor é um float e maior que 0
+            - número maior que 0
 
         $quantidade_produto
-            - se o valor é int e maior que 1
+            - inteiro maior que 0
     */
 
-    function tratamento_nome_produto($nome_produto):bool {
-        $resultado = true;
-
-        if ($nome_produto == "" or $nome_produto == false) {
-            $resultado = false;
+    function tratamento_nome_produto($nome_produto): bool {
+        if (!is_string($nome_produto)) {
+            return false;
         }
 
-        else if (is_string($nome_produto) or mb_strlen(trim($nome_produto)) > 1) {
-            $resultado = false;
-        }
+        $tamanho = mb_strlen(trim($nome_produto));
 
-        return $resultado;
+        return $tamanho >= 2 && $tamanho <= 100;
     }
 
     function tratamento_preco_produto($preco_produto): bool {
-        $resultado = true;
-        $preco_produto = filter_var($preco_produto, FILTER_VALIDATE_FLOAT);
-
-        if ($preco_produto == false) {
-            $resultado = false;
+        if (!is_string($preco_produto)) {
+            return false;
         }
 
-        else if ($preco_produto < 0) {
-            $resultado = false;
-        }
+        $preco = filter_var(str_replace(',', '.', $preco_produto), FILTER_VALIDATE_FLOAT);
 
-        return $resultado;
+        return $preco !== false && $preco > 0;
     }
 
     function tratamento_quantidade_produto($quantidade_produto): bool {
-        $resultado = true;
-        $preco_produto = filter_var($preco_produto, FILTER_VALIDATE_INT);
-
-        if ($preco_produto == false) {
-            $resultado = false;
+        if (!is_string($quantidade_produto)) {
+            return false;
         }
 
-        else if ($preco_produto <= 0) {
-            $resultado = false;
-        }
+        $quantidade = filter_var($quantidade_produto, FILTER_VALIDATE_INT);
 
-        return $resultado;
+        return $quantidade !== false && $quantidade > 0;
     }
-?>

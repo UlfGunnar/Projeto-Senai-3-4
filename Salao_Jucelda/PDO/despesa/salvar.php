@@ -1,7 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
-function salvarDespesaDAO(PDO $pdo, $dados): bool
+function salvarDespesaDAO(PDO $pdo, despesa $despesa): int|false
 {
     $sql = "INSERT INTO despesa (
                 tipo_despesa,
@@ -9,19 +8,22 @@ function salvarDespesaDAO(PDO $pdo, $dados): bool
                 fk_produto,
                 valor_despesa,
                 data_criacao,
-                data_pagamento,
+                data_pagamento
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
+            VALUES (?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
 
-    return $stmt->execute([
-        $dados['tipo_despesa'],
-        $dados['pago'],
-        $dados['fk_produto'],
-        $dados['valor_despesa'],
-        $dados['data_criacao'],
-        $dados['data_pagamento']
-    ]);
+    if ($stmt->execute([
+        $despesa->tipo_despesa,
+        (int) $despesa->pago,                              
+        $despesa->fk_produto,                              
+        $despesa->valor_produto,
+        $despesa->data_criacao->format('Y-m-d'),           
+        $despesa->data_pagamento?->format('Y-m-d'),        
+    ])) {
+        return (int) $pdo->lastInsertId();
+    }
+
+    return false;
 }
-?>
