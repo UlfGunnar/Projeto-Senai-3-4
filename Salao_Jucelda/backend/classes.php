@@ -80,13 +80,14 @@ class cobranca {
 }
 
 class despesa {
-    public string $tipo_despesa; #i
-    public bool $pago; #i
-    public int $fk_produto; #i
-    public float $valor_produto; #i
-    public string $categoria; #i
-    public DateTime $data_criacao; #i #pegar só a data
-    public DateTime $data_pagamento; #i #pegar só a data
+    public string $tipo_despesa;
+    public float $valor_produto;
+    public DateTime $data_criacao;
+
+    public bool $pago = false;
+    public string $categoria = '';
+    public ?int $fk_produto = null;
+    public ?DateTime $data_pagamento = null;
 }
 
 class servico_agendamento {

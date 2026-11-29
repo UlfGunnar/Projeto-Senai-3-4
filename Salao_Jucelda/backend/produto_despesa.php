@@ -4,6 +4,9 @@
     require "classes.php";
     require "../PDO/despesa/salvar.php";
     require "../PDO/produtos/salvar.php";
+    require '../API/conexao.php';
+
+    $id_produto = null;
 
     $tipo_despesa       = isset($_POST['tipo_despesa']) ? $_POST['tipo_despesa'] : "";
     $valor_despesa      = isset($_POST['valor_despesa']) ? $_POST['valor_despesa'] : "";
@@ -27,21 +30,19 @@
         $produto->preco = (float) $preco_produto;
         $produto->quantidade = (int) $quantidade_produto;
 
-        $id_produto = salvarProdutosDAO($produto);
+        $id_produto = salvarProdutosDAO($pdo, $produto);
     }
 
     if ($res_tipo_despesa and $res_valor_despesa and $res_data_criacao) {
         $despesa = new despesa();
         $despesa->tipo_despesa  = $tipo_despesa;
-        $despesa->valor_produto = (float) $valor_despesa;
+        $despesa->valor_produto = (float) str_replace(',', '.', $valor_despesa);
         $despesa->data_criacao  = new DateTime($data_criacao);
+        $despesa->fk_produto    = $id_produto ?: null;
 
-        if ($id_produto) {
-            $despesa->$fk_produto = (int) $id_produto;
-        }
-
-        salvarDespesaDAO($despesa);
+        salvarDespesaDAO($pdo, $despesa);
     }
 
-    
+    Header('Location: ../FrontEnd/html/Despesas.html');
+    exit;
 ?>
