@@ -1,7 +1,7 @@
 <?php
 
 require_once '../API/conexao.php';
-function salvarProdutosDAO(PDO $pdo, array $dados): bool
+function salvarProdutosDAO(PDO $pdo, $dados): bool
 {
     $sql = "INSERT INTO produtos (
                 nome_produto,

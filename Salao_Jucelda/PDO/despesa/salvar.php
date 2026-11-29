@@ -1,7 +1,7 @@
 <?php
 
 require_once '../API/conexao.php';
-function salvarDespesaDAO(PDO $pdo, array $dados): bool
+function salvarDespesaDAO(PDO $pdo, $dados): bool
 {
     $sql = "INSERT INTO despesa (
                 tipo_despesa,
