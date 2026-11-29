@@ -29,7 +29,7 @@
         $valor_despesa = filter_var($valor_despesa, FILTER_VALIDATE_FLOAT);
         $resultado = true;
 
-        if($valor_despesa == "" or $valor_despesa == false) {
+        if($valor_despesa == false) {
             $resultado = false;
         }
 
