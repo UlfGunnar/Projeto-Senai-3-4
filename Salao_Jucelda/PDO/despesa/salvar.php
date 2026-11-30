@@ -18,7 +18,7 @@ function salvarDespesaDAO(PDO $pdo, despesa $despesa): int|false
         $despesa->tipo_despesa,
         (int) $despesa->pago,                              
         $despesa->fk_produto,                              
-        $despesa->valor_produto,
+        $despesa->valor_despesa,
         $despesa->data_criacao->format('Y-m-d'),           
         $despesa->data_pagamento?->format('Y-m-d'),        
     ])) {
