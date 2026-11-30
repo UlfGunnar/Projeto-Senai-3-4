@@ -53,4 +53,6 @@ function nome_servico_validado(string $nome_servico): bool {
 
     return true;
 }
+
+function data_validada()
 ?>
