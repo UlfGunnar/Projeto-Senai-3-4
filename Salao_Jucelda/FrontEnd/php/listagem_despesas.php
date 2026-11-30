@@ -36,12 +36,12 @@ try {
         <h1>Sistema de Gestão do Salão</h1>
         <nav aria-label="Navegação principal">
             <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="cadastro.html">Cadastro</a></li>
-                <li><a href="listagem.html">Listagem de Agendamentos</a></li>
-                <li><a href="Despesas.html">Cadastrar Despesa</a></li>
+                <li><a href="../html/home.html">Home</a></li>
+                <li><a href="../html/cadastro.html">Cadastro</a></li>
+                <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
+                <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
+                <li><a href="../html/Despesas.html">Cadastrar Despesa</a></li>
                 <li><a href="Listagem_despesas.php">Listagem de Despesas</a></li>
-                <li><a href="agendamento.html">Criar Agendamento</a></li>
                 <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
             </ul>
         </nav>
