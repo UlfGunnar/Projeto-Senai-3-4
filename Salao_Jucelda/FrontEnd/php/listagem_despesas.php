@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../../API/conexao.php';
-require __DIR__ . '/../../PDO/despesa/listar.php';
+require __DIR__ . '/../../PDO/despesa/listar_despesas.php';
 
 function e(?string $valor): string{
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
@@ -40,8 +40,7 @@ try {
                 <li><a href="../html/cadastro.html">Cadastro</a></li>
                 <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
                 <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
-                <li><a href="../html/Despesas.html">Cadastrar Despesa</a></li>
-                <li><a href="Listagem_despesas.php">Listagem de Despesas</a></li>
+                <li><a href="../html/Despesas.html">Criar Despesa</a></li>
                 <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
             </ul>
         </nav>
