@@ -26,18 +26,22 @@
 		<form>
 			<div>
 				<label for="nome-completo">Nome completo</label>
+				<!-- autocomplete ajuda o navegador a preencher o nome usando dados salvos. -->
 				<input type="text" id="nome-completo" name="nome-completo" autocomplete="name">
 			</div>
 			<div>
 				<label for="email">E-mail</label>
+				<!-- Indica ao navegador que este campo recebe um endereço de e-mail salvo. -->
 				<input type="email" id="email" name="email" autocomplete="email">
 			</div>
 			<div>
 				<label for="senha">Senha</label>
+				<!-- new-password sinaliza que o campo é para criar uma senha, não para login. -->
 				<input type="password" id="senha" name="senha" autocomplete="new-password">
 			</div>
 			<div>
 				<label for="confirmacao-senha">Confirmação de senha</label>
+				<!-- Usa a mesma indicação para permitir que o gerenciador sugira a senha criada. -->
 				<input type="password" id="confirmacao-senha" name="confirmacao-senha" autocomplete="new-password">
 			</div>
 			<button type="submit">Realizar cadastro</button>

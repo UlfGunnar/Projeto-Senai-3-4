@@ -12,10 +12,12 @@
 	<form>
 		<div>
 			<label for="nome-cliente">Nome do cliente</label>
+			<!-- autocomplete permite que o navegador sugira o nome salvo do cliente. -->
 			<input type="text" id="nome-cliente" name="nome-cliente" autocomplete="name">
 		</div>
 		<div>
 			<label for="servico">Tipo de serviço</label>
+			<!-- O value enviado pelo formulário é um identificador; o texto é apenas o rótulo exibido. -->
 			<select id="servico" name="servico">
 				<option value="">Selecione um serviço</option>
 				<option value="1">Manicure</option>
@@ -41,14 +43,16 @@
 		</div>
 		<div>
 			<label for="data-agendamento">Data do agendamento</label>
+			<!-- type="date" abre o seletor de data nativo do navegador. -->
 			<input type="date" id="data-agendamento" name="data-agendamento">
 		</div>
 		<div>
 			<label for="horario">Horário</label>
+			<!-- type="time" permite selecionar um horário pelo controle nativo do navegador. -->
 			<input type="time" id="horario" name="horario">
 		</div>
 		<div>
-			<!-- Adicionando a opção de forma de pagamento -->
+			<!-- Os valores desta lista identificam a forma de pagamento enviada pelo formulário. -->
 			<label for="forma-pagamento">Forma de pagamento</label>
 			<select id="forma-pagamento" name="forma-pagamento">
 				<option value="">Selecione uma forma de pagamento</option>

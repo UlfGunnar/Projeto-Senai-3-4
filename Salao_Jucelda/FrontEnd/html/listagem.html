@@ -24,9 +24,11 @@
 	<main>
 		<h2>Listagem de agendamentos</h2>
 		<table>
+			<!-- A legenda identifica o assunto da tabela, inclusive para tecnologias assistivas. -->
 			<caption>Agendamentos cadastrados</caption>
 			<thead>
 				<tr>
+					<!-- scope="col" informa que cada cabeçalho descreve a coluna abaixo dele. -->
 					<th scope="col">Cliente</th>
 					<th scope="col">Serviço</th>
 					<th scope="col">Data</th>
@@ -35,11 +37,13 @@
 			</thead>
 			<tbody>
 				<tr>
+					<!-- colspan faz a mensagem ocupar as quatro colunas da tabela. -->
 					<td colspan="4">Os agendamentos cadastrados serão exibidos aqui.</td>
 				</tr>
 			</tbody>
 		</table>
 
+		<!-- aria-labelledby usa o título abaixo como nome acessível desta seção. -->
 		<section aria-labelledby="titulo-lembrete">
 			<h3 id="titulo-lembrete">Informação ou lembrete</h3>
 			<label for="lembrete">Escreva uma anotação:</label>
