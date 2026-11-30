@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS despesa (
     fk_produto INT,
     valor_despesa DECIMAL(10,2) NOT NULL, 
     data_criacao DATE NOT NULL,
-    data_pagamento DATE NOT NULL,
+    data_pagamento DATE,
     
     FOREIGN KEY (fk_produto) REFERENCES produtos (pk_produto)
 )
