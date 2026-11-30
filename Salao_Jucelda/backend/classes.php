@@ -81,12 +81,10 @@ class cobranca {
 
 class despesa {
     public string $tipo_despesa;
-    public float $valor_produto;
+    public float $valor_despesa;
     public DateTime $data_criacao;
-
     public bool $pago = false;
-    public string $categoria = '';
-    public ?int $produto = null;
+    public ?int $fk_produto = null;
     public ?DateTime $data_pagamento = null;
 }
 
