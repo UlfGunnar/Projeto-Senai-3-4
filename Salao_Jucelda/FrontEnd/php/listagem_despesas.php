@@ -15,6 +15,15 @@ function formatarData(?string $data): string
     return $d ? $d->format('d/m/Y') : e($data);
 }
 
+function formatarTipoDespesa(?string $tipo_despesa) {
+    return match ($tipo_despesa) {
+        'DF'    => 'Despesa fixa',
+        'DR'    => 'Despesa regular',
+        'DP'    => 'Despesa parcelada',
+        default => '—',
+    };
+}
+
 $despesas = [];
 $erro     = null;
 
@@ -70,11 +79,10 @@ try {
                 <?php else: ?>
                     <?php foreach ($despesas as $d): ?>
                         <?php
-                            $produto = $d['nome_produto']
-                                ?? ($d['fk_produto'] !== null ? 'Produto #' . $d['fk_produto'] : '—');
+                            $produto = $d['nome_produto'] ?? '—';
                         ?>
                         <tr>
-                            <td><?= e($d['tipo_despesa']) ?></td>
+                            <td><?= e(formatarTipoDespesa($d['tipo_despesa'])) ?></td>
                             <td><?= e($produto) ?></td>
                             <td>R$ <?= number_format((float) $d['valor_despesa'], 2, ',', '.') ?></td>
                             <td><?= formatarData($d['data_criacao']) ?></td>
@@ -84,7 +92,7 @@ try {
                     <?php endforeach; ?>
                 <?php endif; ?>
             </tbody>
-        </table>
+        </table>    
     </main>
 </body>
 </html>
