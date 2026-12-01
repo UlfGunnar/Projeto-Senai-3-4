@@ -7,99 +7,160 @@
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<header>
-        <h1>Sistema de Gestão do Salão</h1>
-        <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="cadastro.html">Cadastro</a></li>
-                <li><a href="agendamento.html">Criar Agendamento</a></li>
-                <li><a href="listagem.html">Listagem de Agendamentos</a></li>
-                <li><a href="Despesas.html">Criar Despesa</a></li>
-                <li><a href="../php/listagem_despesas.php">Listagem de Despesas</a></li>
-                <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
-            </ul>
-        </nav>
-    </header>
+	<header class="site-header">
+		<a class="brand" href="index.html">
+			<img src="../Images/logo_sem_fundo.png" alt="Logo do Salão Jucelda">
+			<h1>Sistema de Gestão do Salão</h1>
+		</a>
+		<nav class="sidebar" aria-label="Navegação principal">
+			<ul>
+				<li><a href="index.html">Login</a></li>
+				<li><a href="home.html" aria-current="page">Home</a></li>
+				<li><a href="cadastro.html">Cadastro</a></li>
+				<li><a href="agendamento.html">Criar Agendamento</a></li>
+				<li><a href="listagem.html">Listagem de Agendamentos</a></li>
+				<li><a href="Despesas.html">Criar Despesa</a></li>
+				<li><a href="../php/listagem_despesas.php">Listagem de Despesas</a></li>
+				<li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+			</ul>
+		</nav>
+	</header>
 
-	<!--
-	<main>
-		<h2>Horários para agendamento</h2>
-		<div>
-			<aside aria-labelledby="titulo-meses">
-				<h3 id="titulo-meses">Meses do ano</h3>
-				<nav aria-label="Navegação por mês">
-					<ul>
-						<li><a href="#janeiro">Janeiro</a></li>
-						<li><a href="#fevereiro">Fevereiro</a></li>
-						<li><a href="#marco">Março</a></li>
-						<li><a href="#abril">Abril</a></li>
-						<li><a href="#maio">Maio</a></li>
-						<li><a href="#junho">Junho</a></li>
-						<li><a href="#julho">Julho</a></li>
-						<li><a href="#agosto">Agosto</a></li>
-						<li><a href="#setembro">Setembro</a></li>
-						<li><a href="#outubro">Outubro</a></li>
-						<li><a href="#novembro">Novembro</a></li>
-						<li><a href="#dezembro">Dezembro</a></li>
-					</ul>
-				</nav>
-			</aside>
+	<main class="home-calendar">
+		<section class="calendar-card" aria-labelledby="titulo-calendario">
+			<h2 id="titulo-calendario">Horários disponíveis</h2>
+			<p class="calendar-note">Disponibilidade demonstrativa: dias e horários de exemplo, sem reserva.</p>
 
-			<section aria-labelledby="titulo-horarios">
-				<h3 id="titulo-horarios">Disponibilidade</h3>
-				<p>Os horários disponíveis serão exibidos aqui.</p>
+			<fieldset class="month-selector">
+				<legend>Escolha o mês</legend>
+				<input class="visually-hidden" type="radio" name="mes" id="month-dec-2026" checked>
+				<input class="visually-hidden" type="radio" name="mes" id="month-jan-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-feb-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-mar-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-apr-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-may-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-jun-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-jul-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-aug-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-sep-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-oct-2027">
+				<input class="visually-hidden" type="radio" name="mes" id="month-nov-2027">
 
-				<section aria-labelledby="janeiro">
-					<h4 id="janeiro">Janeiro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="fevereiro">
-					<h4 id="fevereiro">Fevereiro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="marco">
-					<h4 id="marco">Março</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="abril">
-					<h4 id="abril">Abril</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="maio">
-					<h4 id="maio">Maio</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="junho">
-					<h4 id="junho">Junho</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="julho">
-					<h4 id="julho">Julho</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="agosto">
-					<h4 id="agosto">Agosto</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="setembro">
-					<h4 id="setembro">Setembro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="outubro">
-					<h4 id="outubro">Outubro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="novembro">
-					<h4 id="novembro">Novembro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-				<section aria-labelledby="dezembro">
-					<h4 id="dezembro">Dezembro</h4>
-					<p>Os horários deste mês serão exibidos aqui.</p>
-				</section>
-			</section>
-		</div>
+				<div class="month-tabs">
+					<label for="month-dec-2026">Dez/2026</label>
+					<label for="month-jan-2027">Jan/2027</label>
+					<label for="month-feb-2027">Fev/2027</label>
+					<label for="month-mar-2027">Mar/2027</label>
+					<label for="month-apr-2027">Abr/2027</label>
+					<label for="month-may-2027">Mai/2027</label>
+					<label for="month-jun-2027">Jun/2027</label>
+					<label for="month-jul-2027">Jul/2027</label>
+					<label for="month-aug-2027">Ago/2027</label>
+					<label for="month-sep-2027">Set/2027</label>
+					<label for="month-oct-2027">Out/2027</label>
+					<label for="month-nov-2027">Nov/2027</label>
+				</div>
+
+				<div class="month-content">
+					<section class="availability-month" id="schedule-dec-2026" aria-labelledby="title-dec-2026">
+						<h3 id="title-dec-2026">Dezembro 2026</h3>
+						<div class="available-days">
+							<article><h4>05/12/2026</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/12/2026</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/12/2026</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-jan-2027" aria-labelledby="title-jan-2027">
+						<h3 id="title-jan-2027">Janeiro 2027</h3>
+						<div class="available-days">
+							<article><h4>05/01/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/01/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/01/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-feb-2027" aria-labelledby="title-feb-2027">
+						<h3 id="title-feb-2027">Fevereiro 2027</h3>
+						<div class="available-days">
+							<article><h4>05/02/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/02/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/02/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-mar-2027" aria-labelledby="title-mar-2027">
+						<h3 id="title-mar-2027">Março 2027</h3>
+						<div class="available-days">
+							<article><h4>05/03/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/03/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/03/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-apr-2027" aria-labelledby="title-apr-2027">
+						<h3 id="title-apr-2027">Abril 2027</h3>
+						<div class="available-days">
+							<article><h4>05/04/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/04/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/04/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-may-2027" aria-labelledby="title-may-2027">
+						<h3 id="title-may-2027">Maio 2027</h3>
+						<div class="available-days">
+							<article><h4>05/05/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/05/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/05/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-jun-2027" aria-labelledby="title-jun-2027">
+						<h3 id="title-jun-2027">Junho 2027</h3>
+						<div class="available-days">
+							<article><h4>05/06/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/06/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/06/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-jul-2027" aria-labelledby="title-jul-2027">
+						<h3 id="title-jul-2027">Julho 2027</h3>
+						<div class="available-days">
+							<article><h4>05/07/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/07/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/07/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-aug-2027" aria-labelledby="title-aug-2027">
+						<h3 id="title-aug-2027">Agosto 2027</h3>
+						<div class="available-days">
+							<article><h4>05/08/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/08/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/08/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-sep-2027" aria-labelledby="title-sep-2027">
+						<h3 id="title-sep-2027">Setembro 2027</h3>
+						<div class="available-days">
+							<article><h4>05/09/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/09/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/09/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-oct-2027" aria-labelledby="title-oct-2027">
+						<h3 id="title-oct-2027">Outubro 2027</h3>
+						<div class="available-days">
+							<article><h4>05/10/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/10/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/10/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+					<section class="availability-month" id="schedule-nov-2027" aria-labelledby="title-nov-2027">
+						<h3 id="title-nov-2027">Novembro 2027</h3>
+						<div class="available-days">
+							<article><h4>05/11/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>12/11/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+							<article><h4>19/11/2027</h4><p>09:00 <span>11:00</span> <span>14:00</span> <span>16:00</span></p></article>
+						</div>
+					</section>
+				</div>
+			</fieldset>
+		</section>
 	</main>
--->
 </body>
 </html>

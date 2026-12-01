@@ -7,47 +7,82 @@
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<header>
-        <h1>Sistema de Gestão do Salão</h1>
-        <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="home.html">Home</a></li>
-                <li><a href="cadastro.html">Cadastro</a></li>
-                <li><a href="agendamento.html">Criar Agendamento</a></li>
-                <li><a href="Despesas.html">Criar Despesa</a></li>
-                <li><a href="../php/listagem_despesas.php">Listagem de Despesas</a></li>
-                <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
-            </ul>
-        </nav>
-    </header>
+	<header class="site-header">
+		<a class="brand" href="index.html">
+			<img src="../Images/logo_sem_fundo.png" alt="Logo do Salão Jucelda">
+			<h1>Sistema de Gestão do Salão</h1>
+		</a>
+		<nav class="sidebar" aria-label="Navegação principal">
+			<ul>
+				<li><a href="index.html">Login</a></li>
+				<li><a href="home.html">Home</a></li>
+				<li><a href="cadastro.html">Cadastro</a></li>
+				<li><a href="agendamento.html">Criar Agendamento</a></li>
+				<li><a href="listagem.html" aria-current="page">Listagem de Agendamentos</a></li>
+				<li><a href="Despesas.html">Criar Despesa</a></li>
+				<li><a href="../php/listagem_despesas.php">Listagem de Despesas</a></li>
+				<li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+			</ul>
+		</nav>
+	</header>
 
-	<main>
-		<h2>Listagtable>
-			<!-- A legenda identifica o assunto da tabela, inclusive para tecnologias assistivas. -->
-			<caption>Agendamentos cadastrados</caption>
-			<thead>
-				<tr>
-					<!-- scope="col" informa que cada cabeçalho descreve a coluna abaixo dele. -->
-					<th scope="col">Cliente</th>
-					<th scope="col">Serviço</th>
-					<th scope="col">Data</th>
-					<th scope="col">Horário</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<!-- colspan faz a mensagem ocupar as quatro colunas da tabela. -->
-					<td colspan="4">Os agendamentos cadastrados serão exibidos aqui.</td>
-				</tr>
-			</tbody>
-		</table>em de agendamentos</h2>
-		<
+	<main class="appointment-list">
+		<h2>Listagem de agendamentos</h2>
+		<p class="appointment-note">Agendamentos demonstrativos para visualizar a página.</p>
+		<section class="appointment-cards" aria-label="Agendamentos">
+			<article class="appointment-card">
+				<h3>Mariana Oliveira</h3>
+				<button class="appointment-info" type="button" popovertarget="detalhes-mariana" aria-label="Ver detalhes do agendamento de Mariana Oliveira">!</button>
+				<div class="appointment-popover" id="detalhes-mariana" popover="auto" aria-labelledby="titulo-mariana">
+					<div class="popover-heading">
+						<h3 id="titulo-mariana">Detalhes do agendamento</h3>
+						<button class="popover-close" type="button" popovertarget="detalhes-mariana" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
+					</div>
+					<dl>
+						<div><dt>Cliente</dt><dd>Mariana Oliveira</dd></div>
+						<div><dt>Serviço</dt><dd>Manicure</dd></div>
+						<div><dt>Data</dt><dd>04/12/2026</dd></div>
+						<div><dt>Horário</dt><dd>09:00</dd></div>
+						<div><dt>Pagamento</dt><dd>Pix</dd></div>
+					</dl>
+				</div>
+			</article>
 
-		<!-- aria-labelledby usa o título abaixo como nome acessível desta seção. -->
-		<section aria-labelledby="titulo-lembrete">
-			<h3 id="titulo-lembrete">Informação ou lembrete</h3>
-			<label for="lembrete">Escreva uma anotação:</label>
-			<textarea id="lembrete" name="lembrete" rows="5" cols="50" placeholder="Digite seu lembrete aqui..."></textarea>
+			<article class="appointment-card">
+				<h3>Ana Souza</h3>
+				<button class="appointment-info" type="button" popovertarget="detalhes-ana" aria-label="Ver detalhes do agendamento de Ana Souza">!</button>
+				<div class="appointment-popover" id="detalhes-ana" popover="auto" aria-labelledby="titulo-ana">
+					<div class="popover-heading">
+						<h3 id="titulo-ana">Detalhes do agendamento</h3>
+						<button class="popover-close" type="button" popovertarget="detalhes-ana" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
+					</div>
+					<dl>
+						<div><dt>Cliente</dt><dd>Ana Souza</dd></div>
+						<div><dt>Serviço</dt><dd>Corte feminino</dd></div>
+						<div><dt>Data</dt><dd>05/12/2026</dd></div>
+						<div><dt>Horário</dt><dd>14:30</dd></div>
+						<div><dt>Pagamento</dt><dd>Crédito</dd></div>
+					</dl>
+				</div>
+			</article>
+
+			<article class="appointment-card">
+				<h3>Carla Santos</h3>
+				<button class="appointment-info" type="button" popovertarget="detalhes-carla" aria-label="Ver detalhes do agendamento de Carla Santos">!</button>
+				<div class="appointment-popover" id="detalhes-carla" popover="auto" aria-labelledby="titulo-carla">
+					<div class="popover-heading">
+						<h3 id="titulo-carla">Detalhes do agendamento</h3>
+						<button class="popover-close" type="button" popovertarget="detalhes-carla" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
+					</div>
+					<dl>
+						<div><dt>Cliente</dt><dd>Carla Santos</dd></div>
+						<div><dt>Serviço</dt><dd>Hidratação</dd></div>
+						<div><dt>Data</dt><dd>07/12/2026</dd></div>
+						<div><dt>Horário</dt><dd>11:00</dd></div>
+						<div><dt>Pagamento</dt><dd>Débito</dd></div>
+					</dl>
+				</div>
+			</article>
 		</section>
 	</main>
 </body>
