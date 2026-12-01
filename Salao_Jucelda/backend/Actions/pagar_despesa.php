@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../../API/conexao.php';
-require __DIR__ . '../../PDO/despesa/atualizar_despesa.php'; 
+require __DIR__ . '/../../PDO/despesa/atualizar_despesa.php'; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pk = filter_input(INPUT_POST, 'pk_despesa', FILTER_VALIDATE_INT);

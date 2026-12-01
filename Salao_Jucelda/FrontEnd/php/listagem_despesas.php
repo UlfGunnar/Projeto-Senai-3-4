@@ -106,10 +106,14 @@ try {
                             <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
                             <td><?= !empty($d['pago']) ? 'Sim' : 'Não' ?></td>
                             <td>
-                                <form action="../../backend/Actions/pagar_despesa.php" method="post">
-                                    <input type="hidden" name="pk_despesa" value="<?= (int) $d['pk_despesa'] ?>">
-                                    <button type="submit">Pagar</button>
-                                </form>
+                                <?php if (empty($d['pago'])): ?>
+                                    <form action="../../backend/Actions/pagar_despesa.php" method="post">
+                                        <input type="hidden" name="pk_despesa" value="<?= (int) ($d['pk_despesa'] ?? 0) ?>">
+                                        <button type="submit">Pagar</button>
+                                    </form>
+                                <?php else: ?>
+                                    —
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
