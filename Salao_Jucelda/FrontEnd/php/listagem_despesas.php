@@ -77,6 +77,7 @@ try {
                     <th scope="col">Data de criação</th>
                     <th scope="col">Data de pagamento</th>
                     <th scope="col">Pago</th>
+                    <th scope="col">Pagar</th>
                 </tr>
             </thead>
             <tbody>
@@ -104,6 +105,12 @@ try {
                             <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
                             <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
                             <td><?= !empty($d['pago']) ? 'Sim' : 'Não' ?></td>
+                            <td>
+                                <form action="../../backend/Actions/pagar_despesa.php" method="post">
+                                    <input type="hidden" name="pk_despesa" value="<?= (int) $d['pk_despesa'] ?>">
+                                    <button type="submit">Pagar</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

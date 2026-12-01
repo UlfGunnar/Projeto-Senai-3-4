@@ -4,6 +4,7 @@ function listarDespesasDAO(PDO $pdo): array
 {
     try {
         $sql = "SELECT 
+                    d.pk_despesa,
                     d.data_criacao,
                     d.data_pagamento,
                     d.fk_produto,
