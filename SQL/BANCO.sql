@@ -104,7 +104,7 @@ DEFAULT CHARSET = utf8;
 
 CREATE TABLE IF NOT EXISTS despesa (
 	pk_despesa INT AUTO_INCREMENT PRIMARY KEY,
-    tipo_despesa ENUM('DF', 'DR', 'DP') NOT NULL, --DF = Despesa Fixa, DR = Despesa Regular, DP = Despesa Parcelada
+    tipo_despesa ENUM('DF', 'DR', 'DP') NOT NULL, --DF = Despesa Fixa, DR = Despesa Regular, DP = Despesa Parcelada  
     pago BOOLEAN DEFAULT FALSE NOT NULL,
     fk_produto INT,
     valor_despesa DECIMAL(10,2) NOT NULL, 

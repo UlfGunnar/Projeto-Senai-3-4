@@ -1,82 +1,97 @@
 <?php
-#especificar quais DateTime são date ou time (kkkkk)
-
-# Retirar as PK das classes
 
 class anamnese {
-    public int $anamnese; #i
-    public int $cliente; #i
-    public string $cabelo; # i
-    public string $risco_saude; #i 
-
+    public ?int $pk_anamnese = null;
+    public int $fk_cliente;
+    public string $cabelo;
+    public string $risco_saude;
 }
 
 class cliente {
-    public int $cliente; #i
-    public int $anamnese; #i
-    public string $nome_cliente; #i
-    public string $celular_cliente; #i
-    public string $cpf; #i
-    public DateTime $data_nascimento; #i #pegar só a data
+    public ?int $pk_cliente = null;
+    public ?int $fk_anamnese = null;
+    public string $nome_cliente;
+    public ?string $celular_cliente = null;
+    public ?string $cpf = null;
+    public ?DateTime $data_nascimento = null; 
 }
 
 class credito_cliente {
-    public int $credito; #i
-    public int $cliente; #i
-    public float $valor; #i
+    public ?int $pk_credito = null;
+    public int $fk_cliente;
+    public float $valor;
 }
 
 class servico {
-    public int $servico; #i
-    public string $nome_servico; #i
-    public DateTime $tempo; #i #pegar só o horário
-    public float $valor_servico; #i
+    public ?int $pk_servico = null;
+    public string $nome_servico;
+    public DateTime $tempo; 
+    public float $valor_servico;
 }
 
-class produtos{
-    public string $nome_produto; #i
-    public float $preco; #i
-    public int $quantidade; #i
+class produtos {
+    public string $nome_produto;
+    public float $preco;
+    public int $quantidade;
 }
 
 class movimentacao_produto {
-    public int $movimentacao; #i
-    public int $produto; #i
-    public string $tipo_movimentacao; #i
-    public float $valor_gasto; #i
+    public ?int $pk_movimentacao = null;
+    public ?int $fk_produto = null;
+    public string $tipo_movimentacao;
+    public ?float $valor_gasto = null;
 }
 
 class funcionario {
-    public int $funcionario; #i
-    public string $cpf_funcionario; #i
-    public string $numero_celular; #i
-    public string $nome_funcionario; #i
-    public DateTime $data_nascimento; #i #pegar só a data
+    public ?int $pk_funcionario = null;
+    public string $cpf_funcionario;
+    public ?string $numero_celular = null;
+    public string $nome_funcionario;
+    public ?DateTime $data_nascimento = null; 
 }
 
 class agendamento {
-    public int $agendamento; #i
-    public DateTime $data_marcada; #i #pegar só a data
-    public int $cliente; #i
-    public int $servico; #i
-    public string $pagamento; #i
-    public string $observacao; #i
-    public string $status; #i
-    public DateTime $hora_marcada; # #pegar só o horário
-    public int $funcionario; #i
+    public ?int $pk_agendamento = null;
+    public DateTime $data_marcada;
+    public int $fk_cliente;
+    public int $fk_servico;
+    public string $pagamento;
+    public ?string $observacao = null;
+    public string $status = 'Agendado';
+    public DateTime $hora_marcada;         
+    public int $fk_funcionario;
+
+    public function toArray(): array {
+        $dados = [
+            'data_marcada'   => $this->data_marcada->format('Y-m-d'),
+            'fk_cliente'     => $this->fk_cliente,
+            'fk_servico'     => $this->fk_servico,
+            'pagamento'      => $this->pagamento,
+            'observacao'     => $this->observacao,
+            'hora_marcada'   => $this->hora_marcada->format('H:i:s'),
+            'fk_funcionario' => $this->fk_funcionario,
+        ];
+
+        if ($this->pk_agendamento !== null) {
+            $dados['pk_agendamento'] = $this->pk_agendamento;
+        }
+
+        return $dados;
+    }
 }
+
 class cobranca {
-    public int $cobranca; #i
-    public int $cliente; #i
-    public int $servico; #i
-    public DateTime $data_inicio; #i #pegar só a data
-    public DateTime $data_fim; #i #pegar só a data
-    public DateTime $hora_inicio; #i #pegar só a hora
-    public DateTime $hora_fim; #i #pegar só a hora
-    public float $saldo_devedor; #i
-    public string $observacao; #i
-    public string $status; #i
-    public float $total_pago; #i
+    public ?int $pk_cobranca = null;
+    public ?int $fk_cliente = null;
+    public ?int $fk_servico = null;
+    public ?DateTime $data_inicio = null;
+    public ?DateTime $data_fim = null;
+    public ?DateTime $hora_inicio = null;
+    public ?DateTime $hora_fim = null;
+    public ?float $saldo_devedor = null;
+    public ?string $observacao = null;
+    public string $status = 'Pendente';
+    public ?float $total_pago = null;
 }
 
 class despesa {
@@ -89,20 +104,19 @@ class despesa {
 }
 
 class servico_agendamento {
-    public int $servico_agendamento; #i
-    public int $agendamento; #i
-    public int $servico; #i
+    public ?int $pk_servico_agendamento = null;
+    public int $fk_agendamento;
+    public int $fk_servico;
 }
 
 class produto_despesa {
-    public int $produto_despesa; #i
-    public int $produto; #i
-    public int $despesa; #i
+    public ?int $pk_produto_despesa = null;
+    public int $fk_produto;
+    public int $fk_despesa;
 }
 
 class funcionario_agendamento {
-    public int $funcionario_agendamento; #i
-    public int $agendamento; #i
-    public int $funcionario; #i
+    public ?int $pk_funcionario_agendamento = null;
+    public int $fk_agendamento;
+    public int $fk_funcionario;
 }
-?>
