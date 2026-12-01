@@ -5,7 +5,7 @@
     try {
         $sql = "SELECT 
 	                s.nome_servico,
-                    Count(s.fk_servico) as quantidade_servico
+                    Count(a.fk_servico) as quantidade_servico
                 From servico as s
                 Inner Join agendamento as a on a.fk_servico = s.pk_servico
                 Group by s.nome_servico;";
