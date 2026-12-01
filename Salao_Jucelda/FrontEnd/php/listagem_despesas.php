@@ -49,6 +49,28 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listagem de Despesas</title>
+    <style>
+        .modal-editar {
+            border: none;
+            border-radius: 10px;
+            padding: 20px 24px;
+            max-width: 460px;
+            width: calc(100% - 32px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+        .modal-editar::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .modal-editar form > div {
+            margin-bottom: 10px;
+        }
+        .acoes-modal {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 16px;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -78,7 +100,7 @@ try {
                     <th scope="col">Data de criação</th>
                     <th scope="col">Data de pagamento</th>
                     <th scope="col">Pago</th>
-                    <th scope="col">Pagar</th>
+                    <th scope="col">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -97,6 +119,7 @@ try {
                             $produto    = $d['nome_produto'] ?? '—';
                             $preco      = formatarMoeda($d['preco'] ?? null);
                             $quantidade = $d['quantidade'] ?? '—';
+                            $valorFmt   = formatarMoeda($d['valor_despesa'] ?? 0);
                         ?>
                         <tr>
                             <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
@@ -104,18 +127,33 @@ try {
                             <td><?= e($produto) ?></td>
                             <td><?= e($preco) ?></td>
                             <td><?= e((string) $quantidade) ?></td>
-                            <td><?= e(formatarMoeda($d['valor_despesa'] ?? 0)) ?></td>
+                            <td><?= e($valorFmt) ?></td>
                             <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
                             <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
                             <td><?= !empty($d['pago']) ? 'Sim' : 'Não' ?></td>
                             <td>
+                                <button
+                                    type="button"
+                                    class="btn-editar"
+                                    data-id="<?= (int) ($d['pk_despesa'] ?? 0) ?>"
+                                    data-tipo="<?= e($d['tipo_despesa'] ?? 'DF') ?>"
+                                    data-categoria="<?= e($d['categoria'] ?? '') ?>"
+                                    data-valor="<?= e((string) ($d['valor_despesa'] ?? '')) ?>"
+                                    data-data="<?= e($d['data_criacao'] ?? '') ?>"
+                                    data-produto="<?= e($d['nome_produto'] ?? '') ?>"
+                                    data-preco="<?= e((string) ($d['preco'] ?? '')) ?>"
+                                    data-quantidade="<?= e((string) ($d['quantidade'] ?? '')) ?>"
+                                >Editar</button>
+
                                 <?php if (empty($d['pago'])): ?>
-                                    <form action="../../backend/Actions/pagar_despesa.php" method="post">
+                                    <form
+                                        action="../../backend/Actions/pagar_despesa.php"
+                                        method="post"
+                                        style="display:inline;"
+                                    >
                                         <input type="hidden" name="pk_despesa" value="<?= (int) ($d['pk_despesa'] ?? 0) ?>">
                                         <button type="submit">Pagar</button>
                                     </form>
-                                <?php else: ?>
-                                    —
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -124,5 +162,101 @@ try {
             </tbody>
         </table>
     </main>
+
+    <!-- Modal de edição de despesa e produto -->
+    <dialog id="modal-editar-despesa" class="modal-editar" aria-labelledby="titulo-editar">
+        <h3 id="titulo-editar">Editar Despesa</h3>
+        <form id="form-editar-despesa" action="../../backend/Actions/atualizar_despesa.php" method="post">
+            <input type="hidden" name="pk_despesa" id="edit-pk_despesa">
+
+            <div>
+                <label for="edit-tipo_despesa">Tipo de Despesa:</label>
+                <select name="tipo_despesa" id="edit-tipo_despesa" required>
+                    <option value="DF">Despesa fixa</option>
+                    <option value="DR">Despesa regular</option>
+                    <option value="DP">Despesa parcelada</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="edit-categoria">Categoria:</label>
+                <input type="text" name="categoria" id="edit-categoria" maxlength="100" required>
+            </div>
+
+            <div>
+                <label for="edit-valor_despesa">Valor Despesa: R$</label>
+                <input type="number" name="valor_despesa" id="edit-valor_despesa" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label for="edit-data_criacao">Data da Despesa:</label>
+                <input type="date" name="data_criacao" id="edit-data_criacao" required>
+            </div>
+
+            <hr>
+            <h4>Produto (opcional)</h4>
+
+            <div>
+                <label for="edit-nome_produto">Nome do Produto:</label>
+                <input type="text" name="nome_produto" id="edit-nome_produto">
+            </div>
+
+            <div>
+                <label for="edit-preco">Preço por item: R$</label>
+                <input type="number" name="preco" id="edit-preco" min="0.01" step="0.01">
+            </div>
+
+            <div>
+                <label for="edit-quantidade">Quantidade:</label>
+                <input type="number" name="quantidade" id="edit-quantidade" min="1" step="1">
+            </div>
+
+            <div class="acoes-modal">
+                <button type="button" id="btn-fechar-editar">Cancelar</button>
+                <button type="submit">Salvar alterações</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/popup_despesa.js"></script>
+    <script>
+        const modalEditar = document.getElementById('modal-editar-despesa');
+        const formEditar = document.getElementById('form-editar-despesa');
+
+        document.querySelectorAll('.btn-editar').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('edit-pk_despesa').value    = btn.dataset.id;
+                document.getElementById('edit-tipo_despesa').value  = btn.dataset.tipo;
+                document.getElementById('edit-categoria').value     = btn.dataset.categoria;
+                document.getElementById('edit-valor_despesa').value = btn.dataset.valor;
+                document.getElementById('edit-data_criacao').value  = btn.dataset.data;
+                document.getElementById('edit-nome_produto').value  = btn.dataset.produto;
+                document.getElementById('edit-preco').value         = btn.dataset.preco;
+                document.getElementById('edit-quantidade').value    = btn.dataset.quantidade;
+                modalEditar.showModal();
+            });
+        });
+
+        document.getElementById('btn-fechar-editar').addEventListener('click', () => {
+            modalEditar.close();
+        });
+
+        formEditar.addEventListener('submit', (evento) => {
+            const nome  = document.getElementById('edit-nome_produto').value.trim();
+            const preco = document.getElementById('edit-preco').value.trim();
+            const qtd   = document.getElementById('edit-quantidade').value.trim();
+
+            const algum = nome !== '' || preco !== '' || qtd !== '';
+            const todos = nome !== '' && preco !== '' && qtd !== '';
+
+            if (algum && !todos) {
+                evento.preventDefault();
+                PopupDespesa.erro(
+                    'Para manter ou vincular um produto, preencha nome, preço e quantidade (ou limpe os três campos para desvincular).',
+                    'Dados do produto incompletos'
+                );
+            }
+        });
+    </script>
 </body>
 </html>

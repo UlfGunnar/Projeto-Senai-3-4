@@ -21,7 +21,7 @@ function salvarAgendamentoDAO(PDO $pdo, array $dados): bool
     return $stmt->execute([
         $dados['data_marcada'],
         $dados['fk_cliente'],
-        $dados['fk_servico'],
+        $dados['fk_servico'], 
         $dados['pagamento'],
         $dados['observacao'] ?? null,
         $dados['status'] ?? 'Agendado',
