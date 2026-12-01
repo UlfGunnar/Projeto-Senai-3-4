@@ -33,13 +33,73 @@
 	</main>
 
 	<script>
+		const API_URL = '../../backend/agendamento.php';
+
+		const STATUS_OPCOES = [
+			{ valor: 'Agendado', rotulo: 'Agendado' },
+			{ valor: 'Confirmado', rotulo: 'Confirmado' },
+			{ valor: 'Em Andamento', rotulo: 'Em Andamento' },
+			{ valor: 'Concluido', rotulo: 'Concluído' },
+			{ valor: 'Cancelado', rotulo: 'Cancelado' },
+			{ valor: 'Faltou', rotulo: 'Faltou' }
+		];
+
+		function formatarRotuloStatus(valor) {
+			const encontrado = STATUS_OPCOES.find((op) => op.valor === valor);
+			return encontrado ? encontrado.rotulo : (valor || '-');
+		}
+
+		async function atualizarStatus(pkAgendamento, novoStatus, elementos) {
+			const { botao, select, textoStatus, feedback } = elementos;
+
+			if (novoStatus === select.dataset.statusAtual) {
+				feedback.textContent = 'O agendamento já está com esse status.';
+				return;
+			}
+
+			botao.disabled = true;
+			select.disabled = true;
+			feedback.textContent = 'Salvando...';
+
+			try {
+				const resposta = await fetch(API_URL, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'Accept': 'application/json'
+					},
+					body: JSON.stringify({
+						acao: 'atualizar_status',
+						pk_agendamento: pkAgendamento,
+						status: novoStatus
+					})
+				});
+
+				const dados = await resposta.json();
+
+				if (!resposta.ok || !dados.sucesso) {
+					throw new Error(dados.erro || 'Não foi possível atualizar o status.');
+				}
+
+				select.dataset.statusAtual = novoStatus;
+				textoStatus.textContent = formatarRotuloStatus(novoStatus);
+				feedback.textContent = dados.mensagem || 'Status atualizado com sucesso!';
+			} catch (erro) {
+				select.value = select.dataset.statusAtual;
+				feedback.textContent = 'Erro: ' + erro.message;
+				console.error('Erro ao atualizar status:', erro);
+			} finally {
+				botao.disabled = false;
+				select.disabled = false;
+			}
+		}
+
 		async function carregarAgendamentos() {
 			const container = document.getElementById('lista-agendamentos');
 			const statusTexto = document.getElementById('status-listagem');
 
 			try {
-				// Troque "BackEnd" pelo nome exato da pasta onde está salvo o agendamento.php
-				const resposta = await fetch('../../backend/agendamento.php', {
+				const resposta = await fetch(API_URL, {
 					headers: { 'Accept': 'application/json' }
 				});
 
@@ -66,6 +126,9 @@
 				lista.forEach((ag) => {
 					const idPopover = `detalhes-${ag.pk_agendamento}`;
 					const idTitulo = `titulo-${ag.pk_agendamento}`;
+					const idSelect = `select-status-${ag.pk_agendamento}`;
+					const statusAtual = ag.status || 'Agendado';
+
 					const card = document.createElement('article');
 					card.className = 'appointment-card';
 
@@ -86,6 +149,12 @@
 								<div><dt>Pagamento</dt><dd class="dd-pagamento"></dd></div>
 								<div><dt>Status</dt><dd class="dd-status"></dd></div>
 							</dl>
+							<div class="status-editor" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+								<label for="${idSelect}">Alterar status</label>
+								<select id="${idSelect}" class="select-status"></select>
+								<button type="button" class="btn-salvar-status">Salvar status</button>
+								<small class="status-feedback" aria-live="polite"></small>
+							</div>
 						</div>
 					`;
 
@@ -96,7 +165,31 @@
 					card.querySelector('.dd-data').textContent = ag.data_formatada || '-';
 					card.querySelector('.dd-hora').textContent = ag.hora_formatada || '-';
 					card.querySelector('.dd-pagamento').textContent = ag.pagamento || '-';
-					card.querySelector('.dd-status').textContent = ag.status || '-';
+
+					const textoStatus = card.querySelector('.dd-status');
+					textoStatus.textContent = formatarRotuloStatus(statusAtual);
+
+					const select = card.querySelector('.select-status');
+					STATUS_OPCOES.forEach((op) => {
+						const option = document.createElement('option');
+						option.value = op.valor;
+						option.textContent = op.rotulo;
+						select.appendChild(option);
+					});
+					select.value = statusAtual;
+					select.dataset.statusAtual = statusAtual;
+
+					const botao = card.querySelector('.btn-salvar-status');
+					const feedback = card.querySelector('.status-feedback');
+
+					botao.addEventListener('click', () => {
+						atualizarStatus(ag.pk_agendamento, select.value, {
+							botao,
+							select,
+							textoStatus,
+							feedback
+						});
+					});
 
 					container.appendChild(card);
 				});
