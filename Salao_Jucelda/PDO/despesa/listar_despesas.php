@@ -3,13 +3,14 @@
 function listarDespesasDAO(PDO $pdo): array
 {
     try {
-        $sql = "SELECT 
+        $sql = "SELECT
                     d.pk_despesa,
                     d.data_criacao,
                     d.data_pagamento,
                     d.fk_produto,
                     d.pago,
                     d.tipo_despesa,
+                    d.categoria,
                     d.valor_despesa,
                     p.nome_produto,
                     p.preco,
@@ -21,7 +22,7 @@ function listarDespesasDAO(PDO $pdo): array
         $stmt = $pdo->prepare($sql);
         $stmt->execute();
 
-        return $stmt->fetchAll(); 
+        return $stmt->fetchAll();
     } catch (PDOException $e) {
         $mensagem = "EXCECAO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine();
         throw new RuntimeException("Erro ao listar despesas.");

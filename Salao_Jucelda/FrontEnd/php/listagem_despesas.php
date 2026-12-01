@@ -70,6 +70,7 @@ try {
             <thead>
                 <tr>
                     <th scope="col">Tipo</th>
+                    <th scope="col">Categoria</th>
                     <th scope="col">Produto</th>
                     <th scope="col">Preço do produto</th>
                     <th scope="col">Quantidade</th>
@@ -83,21 +84,23 @@ try {
             <tbody>
                 <?php if ($erro !== null): ?>
                     <tr>
-                        <td colspan="8"><?= e($erro) ?></td>
+                        <td colspan="10"><?= e($erro) ?></td>
                     </tr>
                 <?php elseif (empty($despesas)): ?>
                     <tr>
-                        <td colspan="8">Nenhuma despesa cadastrada.</td>
+                        <td colspan="10">Nenhuma despesa cadastrada.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($despesas as $d): ?>
                         <?php
+                            $categoria  = $d['categoria'] ?? '—';
                             $produto    = $d['nome_produto'] ?? '—';
                             $preco      = formatarMoeda($d['preco'] ?? null);
                             $quantidade = $d['quantidade'] ?? '—';
                         ?>
                         <tr>
                             <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
+                            <td><?= e($categoria) ?></td>
                             <td><?= e($produto) ?></td>
                             <td><?= e($preco) ?></td>
                             <td><?= e((string) $quantidade) ?></td>
