@@ -3,6 +3,9 @@
         * tipo_despesa:
             - tem que ser exatamente DF, DR ou DP (ENUM do banco)
 
+        * categoria:
+            - obrigatória (NOT NULL), texto entre 1 e 100 caracteres
+
         * valor_despesa:
             - tem que ser número e maior que 0
 
@@ -13,6 +16,19 @@
     function tratamento_tipo_despesa($tipo_despesa): bool {
         return is_string($tipo_despesa)
             && in_array($tipo_despesa, ['DF', 'DR', 'DP'], true);
+    }
+
+    function tratamento_categoria($categoria): bool {
+        if (!is_string($categoria)) {
+            return false;
+        }
+
+        $texto = trim($categoria);
+        $tamanho = function_exists('mb_strlen')
+            ? mb_strlen($texto, 'UTF-8')
+            : strlen($texto);
+
+        return $tamanho >= 1 && $tamanho <= 100;
     }
 
     function tratamento_valor_despesa($valor_despesa): bool {
