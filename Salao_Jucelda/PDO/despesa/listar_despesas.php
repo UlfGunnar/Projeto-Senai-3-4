@@ -9,8 +9,10 @@ function listarDespesasDAO(PDO $pdo): array
                     d.fk_produto,
                     d.pago,
                     d.tipo_despesa,
-                    d.valor_despesa 
-                    p.nome_produto
+                    d.valor_despesa,
+                    p.nome_produto,
+                    p.preco,
+                    p.quantidade
                 FROM despesa as d
                 LEFT JOIN produtos as p ON p.pk_produto = d.fk_produto
                 ORDER BY d.data_criacao DESC";

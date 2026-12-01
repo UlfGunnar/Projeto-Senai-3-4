@@ -2,7 +2,8 @@
 require __DIR__ . '/../../API/conexao.php';
 require __DIR__ . '/../../PDO/despesa/listar_despesas.php';
 
-function e(?string $valor): string{
+function e(?string $valor): string
+{
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
 }
 
@@ -15,7 +16,16 @@ function formatarData(?string $data): string
     return $d ? $d->format('d/m/Y') : e($data);
 }
 
-function formatarTipoDespesa(?string $tipo_despesa) {
+function formatarMoeda($valor): string
+{
+    if ($valor === null || $valor === '') {
+        return '—';
+    }
+    return 'R$ ' . number_format((float) $valor, 2, ',', '.');
+}
+
+function formatarTipoDespesa(?string $tipo_despesa): string
+{
     return match ($tipo_despesa) {
         'DF'    => 'Despesa fixa',
         'DR'    => 'Despesa regular',
@@ -61,6 +71,8 @@ try {
                 <tr>
                     <th scope="col">Tipo</th>
                     <th scope="col">Produto</th>
+                    <th scope="col">Preço do produto</th>
+                    <th scope="col">Quantidade</th>
                     <th scope="col">Valor</th>
                     <th scope="col">Data de criação</th>
                     <th scope="col">Data de pagamento</th>
@@ -70,29 +82,33 @@ try {
             <tbody>
                 <?php if ($erro !== null): ?>
                     <tr>
-                        <td colspan="6"><?= e($erro) ?></td>
+                        <td colspan="8"><?= e($erro) ?></td>
                     </tr>
                 <?php elseif (empty($despesas)): ?>
                     <tr>
-                        <td colspan="6">Nenhuma despesa cadastrada.</td>
+                        <td colspan="8">Nenhuma despesa cadastrada.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($despesas as $d): ?>
                         <?php
-                            $produto = $d['nome_produto'] ?? '—';
+                            $produto    = $d['nome_produto'] ?? '—';
+                            $preco      = formatarMoeda($d['preco_produto'] ?? null);
+                            $quantidade = $d['quantidade_produto'] ?? '—';
                         ?>
                         <tr>
-                            <td><?= e(formatarTipoDespesa($d['tipo_despesa'])) ?></td>
+                            <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
                             <td><?= e($produto) ?></td>
-                            <td>R$ <?= number_format((float) $d['valor_despesa'], 2, ',', '.') ?></td>
-                            <td><?= formatarData($d['data_criacao']) ?></td>
-                            <td><?= formatarData($d['data_pagamento']) ?></td>
-                            <td><?= $d['pago'] ? 'Sim' : 'Não' ?></td>
+                            <td><?= e($preco) ?></td>
+                            <td><?= e((string) $quantidade) ?></td>
+                            <td><?= e(formatarMoeda($d['valor_despesa'] ?? 0)) ?></td>
+                            <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
+                            <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
+                            <td><?= !empty($d['pago']) ? 'Sim' : 'Não' ?></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>
             </tbody>
-        </table>    
+        </table>
     </main>
 </body>
 </html>
