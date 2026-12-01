@@ -28,62 +28,85 @@
 
 	<main class="appointment-list">
 		<h2>Listagem de agendamentos</h2>
-		<p class="appointment-note">Agendamentos demonstrativos para visualizar a página.</p>
-		<section class="appointment-cards" aria-label="Agendamentos">
-			<article class="appointment-card">
-				<h3>Mariana Oliveira</h3>
-				<button class="appointment-info" type="button" popovertarget="detalhes-mariana" aria-label="Ver detalhes do agendamento de Mariana Oliveira">!</button>
-				<div class="appointment-popover" id="detalhes-mariana" popover="auto" aria-labelledby="titulo-mariana">
-					<div class="popover-heading">
-						<h3 id="titulo-mariana">Detalhes do agendamento</h3>
-						<button class="popover-close" type="button" popovertarget="detalhes-mariana" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
-					</div>
-					<dl>
-						<div><dt>Cliente</dt><dd>Mariana Oliveira</dd></div>
-						<div><dt>Serviço</dt><dd>Manicure</dd></div>
-						<div><dt>Data</dt><dd>04/12/2026</dd></div>
-						<div><dt>Horário</dt><dd>09:00</dd></div>
-						<div><dt>Pagamento</dt><dd>Pix</dd></div>
-					</dl>
-				</div>
-			</article>
-
-			<article class="appointment-card">
-				<h3>Ana Souza</h3>
-				<button class="appointment-info" type="button" popovertarget="detalhes-ana" aria-label="Ver detalhes do agendamento de Ana Souza">!</button>
-				<div class="appointment-popover" id="detalhes-ana" popover="auto" aria-labelledby="titulo-ana">
-					<div class="popover-heading">
-						<h3 id="titulo-ana">Detalhes do agendamento</h3>
-						<button class="popover-close" type="button" popovertarget="detalhes-ana" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
-					</div>
-					<dl>
-						<div><dt>Cliente</dt><dd>Ana Souza</dd></div>
-						<div><dt>Serviço</dt><dd>Corte feminino</dd></div>
-						<div><dt>Data</dt><dd>05/12/2026</dd></div>
-						<div><dt>Horário</dt><dd>14:30</dd></div>
-						<div><dt>Pagamento</dt><dd>Crédito</dd></div>
-					</dl>
-				</div>
-			</article>
-
-			<article class="appointment-card">
-				<h3>Carla Santos</h3>
-				<button class="appointment-info" type="button" popovertarget="detalhes-carla" aria-label="Ver detalhes do agendamento de Carla Santos">!</button>
-				<div class="appointment-popover" id="detalhes-carla" popover="auto" aria-labelledby="titulo-carla">
-					<div class="popover-heading">
-						<h3 id="titulo-carla">Detalhes do agendamento</h3>
-						<button class="popover-close" type="button" popovertarget="detalhes-carla" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
-					</div>
-					<dl>
-						<div><dt>Cliente</dt><dd>Carla Santos</dd></div>
-						<div><dt>Serviço</dt><dd>Hidratação</dd></div>
-						<div><dt>Data</dt><dd>07/12/2026</dd></div>
-						<div><dt>Horário</dt><dd>11:00</dd></div>
-						<div><dt>Pagamento</dt><dd>Débito</dd></div>
-					</dl>
-				</div>
-			</article>
-		</section>
+		<p class="appointment-note" id="status-listagem">Carregando agendamentos...</p>
+		<section class="appointment-cards" id="lista-agendamentos" aria-label="Agendamentos"></section>
 	</main>
+
+	<script>
+		async function carregarAgendamentos() {
+			const container = document.getElementById('lista-agendamentos');
+			const statusTexto = document.getElementById('status-listagem');
+
+			try {
+				// Troque "BackEnd" pelo nome exato da pasta onde está salvo o agendamento.php
+				const resposta = await fetch('../../BackEnd/agendamento.php', {
+					headers: { 'Accept': 'application/json' }
+				});
+
+				if (!resposta.ok) {
+					throw new Error('HTTP ' + resposta.status);
+				}
+
+				const dados = await resposta.json();
+
+				if (!dados.sucesso) {
+					statusTexto.textContent = dados.erro || 'Não foi possível carregar os agendamentos.';
+					return;
+				}
+
+				const lista = dados.agendamentos || [];
+				if (lista.length === 0) {
+					statusTexto.textContent = 'Nenhum agendamento cadastrado ainda.';
+					return;
+				}
+
+				statusTexto.textContent = `${lista.length} agendamento(s) encontrado(s).`;
+				container.innerHTML = '';
+
+				lista.forEach((ag) => {
+					const idPopover = `detalhes-${ag.pk_agendamento}`;
+					const idTitulo = `titulo-${ag.pk_agendamento}`;
+					const card = document.createElement('article');
+					card.className = 'appointment-card';
+
+					card.innerHTML = `
+						<h3 class="card-cliente"></h3>
+						<button class="appointment-info" type="button" popovertarget="${idPopover}" aria-label="Ver detalhes do agendamento">!</button>
+						<div class="appointment-popover" id="${idPopover}" popover="auto" aria-labelledby="${idTitulo}">
+							<div class="popover-heading">
+								<h3 id="${idTitulo}">Detalhes do agendamento</h3>
+								<button class="popover-close" type="button" popovertarget="${idPopover}" popovertargetaction="hide" aria-label="Fechar detalhes">&times;</button>
+							</div>
+							<dl>
+								<div><dt>Cliente</dt><dd class="dd-cliente"></dd></div>
+								<div><dt>Serviço</dt><dd class="dd-servico"></dd></div>
+								<div><dt>Funcionário</dt><dd class="dd-funcionario"></dd></div>
+								<div><dt>Data</dt><dd class="dd-data"></dd></div>
+								<div><dt>Horário</dt><dd class="dd-hora"></dd></div>
+								<div><dt>Pagamento</dt><dd class="dd-pagamento"></dd></div>
+								<div><dt>Status</dt><dd class="dd-status"></dd></div>
+							</dl>
+						</div>
+					`;
+
+					card.querySelector('.card-cliente').textContent = ag.nome_cliente || 'Cliente não informado';
+					card.querySelector('.dd-cliente').textContent = ag.nome_cliente || '-';
+					card.querySelector('.dd-servico').textContent = ag.nome_servico || '-';
+					card.querySelector('.dd-funcionario').textContent = ag.nome_funcionario || '-';
+					card.querySelector('.dd-data').textContent = ag.data_formatada || '-';
+					card.querySelector('.dd-hora').textContent = ag.hora_formatada || '-';
+					card.querySelector('.dd-pagamento').textContent = ag.pagamento || '-';
+					card.querySelector('.dd-status').textContent = ag.status || '-';
+
+					container.appendChild(card);
+				});
+			} catch (erro) {
+				statusTexto.textContent = 'Erro ao conectar com o servidor.';
+				console.error('Erro ao listar agendamentos:', erro);
+			}
+		}
+
+		carregarAgendamentos();
+	</script>
 </body>
 </html>

@@ -25,70 +25,82 @@
 			</ul>
 		</nav>
 	</header>
-<main class="agendamento">
-	<h2>Criar agendamento</h2>
-	<form>
-		<div>
-			<label for="nome-cliente">Nome do cliente</label>
-			<!-- autocomplete permite que o navegador sugira o nome salvo do cliente. -->
-			<input type="text" id="nome-cliente" name="nome-cliente" autocomplete="name">
-		</div>
-		<div>
-			<label for="servico">Tipo de serviço</label>
-			<!-- O value enviado pelo formulário é um identificador; o texto é apenas o rótulo exibido. -->
-			<select id="servico" name="servico">
-				<option value="">Selecione um serviço</option>
-				<option value="1">Manicure</option>
-				<option value="2">Barba</option>
-				<option value="3">Coloração</option>
-				<option value="4">Corte feminino</option>
-				<option value="5">Escova</option>
-				<option value="6">Hidratação</option>
-				<option value="7">Mechas e luzes</option>
-				<option value="8">Penteado</option>
-				<option value="9">Progressiva</option>
-				<option value="10">Sobrancelha</option>
-				<option value="11">Tratamento capilar</option>
-			</select>
-		</div>
-		<div>
-			<label for="funcionario">Funcionário que irá atender</label>
-			<select id="funcionario" name="funcionario">
-				<option value="">Selecione um funcionário</option>
-				<option value="1">Mãe do Igor</option>
-				<option value="2">Pai do Igor</option>
-			</select>
-		</div>
-		<div>
-			<label for="data-agendamento">Data do agendamento</label>
-			<!-- type="date" abre o seletor de data nativo do navegador. -->
-			<input type="date" id="data-agendamento" name="data-agendamento">
-		</div>
-		<div>
-			<label for="horario">Horário</label>
-			<!-- type="time" permite selecionar um horário pelo controle nativo do navegador. -->
-			<input type="time" id="horario" name="horario">
-		</div>
-		<div>
-			<!-- Os valores desta lista identificam a forma de pagamento enviada pelo formulário. -->
-			<label for="forma-pagamento">Forma de pagamento</label>
-			<select id="forma-pagamento" name="forma-pagamento">
-				<option value="">Selecione uma forma de pagamento</option>
-				<option value="credito">Crédito</option>
-				<option value="debito">Débito</option>
-				<option value="pix">Pix</option>
-				<option value="dinheiro">Dinheiro</option>
-				<option value="boleto">Boleto</option>
-				<option value="gratis">Grátis</option>
-				<option value="na">N/A</option>
-			</select>
-		</div>
-		<div class="agendamento-actions">
-			<button type="submit">Criar agendamento</button>
-			<button class="button-secondary" type="reset">Limpar formulário</button>
-			<a href="home.html">Cancelar</a>
-		</div>
-	</form>
-</main>
+
+	<main class="agendamento">
+		<h2>Criar agendamento</h2>
+		<p id="mensagem-retorno" role="status" aria-live="polite" hidden></p>
+
+		<!-- Troque "BackEnd" pelo nome exato da pasta onde está salvo o agendamento.php -->
+		<form action="../../BackEnd/agendamento.php" method="POST">
+			<div>
+				<label for="nome-cliente">Nome do cliente</label>
+				<input type="text" id="nome-cliente" name="nome-cliente" autocomplete="name" required>
+			</div>
+			<div>
+				<label for="servico">Tipo de serviço</label>
+				<select id="servico" name="servico" required>
+					<option value="">Selecione um serviço</option>
+					<option value="1">Manicure</option>
+					<option value="2">Barba</option>
+					<option value="3">Coloração</option>
+					<option value="4">Corte feminino</option>
+					<option value="5">Escova</option>
+					<option value="6">Hidratação</option>
+					<option value="7">Mechas e luzes</option>
+					<option value="8">Penteado</option>
+					<option value="9">Progressiva</option>
+					<option value="10">Sobrancelha</option>
+					<option value="11">Tratamento capilar</option>
+				</select>
+			</div>
+			<div>
+				<label for="funcionario">Funcionário que irá atender</label>
+				<select id="funcionario" name="funcionario" required>
+					<option value="">Selecione um funcionário</option>
+					<option value="1">Mãe do Igor</option>
+					<option value="2">Pai do Igor</option>
+				</select>
+			</div>
+			<div>
+				<label for="data-agendamento">Data do agendamento</label>
+				<input type="date" id="data-agendamento" name="data-agendamento" required>
+			</div>
+			<div>
+				<label for="horario">Horário</label>
+				<input type="time" id="horario" name="horario" required>
+			</div>
+			<div>
+				<label for="forma-pagamento">Forma de pagamento</label>
+				<select id="forma-pagamento" name="forma-pagamento" required>
+					<option value="">Selecione uma forma de pagamento</option>
+					<option value="credito">Crédito</option>
+					<option value="debito">Débito</option>
+					<option value="pix">Pix</option>
+					<option value="dinheiro">Dinheiro</option>
+					<option value="boleto">Boleto</option>
+					<option value="gratis">Grátis</option>
+				</select>
+			</div>
+			<div class="agendamento-actions">
+				<button type="submit">Criar agendamento</button>
+				<button class="button-secondary" type="reset">Limpar formulário</button>
+				<a href="home.html">Cancelar</a>
+			</div>
+		</form>
+	</main>
+
+	<script>
+		const params = new URLSearchParams(window.location.search);
+		const aviso = document.getElementById('mensagem-retorno');
+
+		if (params.get('sucesso') === '1') {
+			aviso.textContent = 'Agendamento criado com sucesso!';
+			aviso.hidden = false;
+		} else if (params.get('sucesso') === '0') {
+			const erro = params.get('erro') || 'Verifique os dados informados.';
+			aviso.textContent = 'Erro ao salvar agendamento: ' + erro;
+			aviso.hidden = false;
+		}
+	</script>
 </body>
 </html>

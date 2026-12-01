@@ -1,6 +1,7 @@
 <?php
 
-require_once '../API/conexao.php';
+require_once __DIR__ . '/../../API/conexao.php';
+
 function salvarAgendamentoDAO(PDO $pdo, array $dados): bool
 {
     $sql = "INSERT INTO agendamento (
@@ -9,10 +10,11 @@ function salvarAgendamentoDAO(PDO $pdo, array $dados): bool
                 fk_servico,
                 pagamento,
                 observacao,
+                status,
                 hora_marcada,
                 fk_funcionario
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     $stmt = $pdo->prepare($sql);
 
@@ -21,9 +23,9 @@ function salvarAgendamentoDAO(PDO $pdo, array $dados): bool
         $dados['fk_cliente'],
         $dados['fk_servico'],
         $dados['pagamento'],
-        $dados['observacao'],
+        $dados['observacao'] ?? null,
+        $dados['status'] ?? 'Agendado',
         $dados['hora_marcada'],
         $dados['fk_funcionario']
     ]);
 }
-?>

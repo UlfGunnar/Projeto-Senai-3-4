@@ -1,6 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
+require_once __DIR__ . '/../../API/conexao.php';
 
 function listarDAO(PDO $pdo): array
 {
@@ -24,10 +24,7 @@ function listarDAO(PDO $pdo): array
             ORDER BY a.data_marcada, a.hora_marcada";
 
     $stmt = $pdo->prepare($sql);
-
     $stmt->execute();
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
-
-?>
