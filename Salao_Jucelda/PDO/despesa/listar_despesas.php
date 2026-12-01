@@ -4,10 +4,15 @@ function listarDespesasDAO(PDO $pdo): array
 {
     try {
         $sql = "SELECT 
-                    d.*, 
+                    d.data_criacao,
+                    d.data_pagamento,
+                    d.fk_produto,
+                    d.pago,
+                    d.tipo_despesa,
+                    d.valor_despesa 
                     p.nome_produto
-                FROM despesa d
-                LEFT JOIN produto p ON p.pk_produto = d.fk_produto
+                FROM despesa as d
+                LEFT JOIN produtos as p ON p.pk_produto = d.fk_produto
                 ORDER BY d.data_criacao DESC";
 
         $stmt = $pdo->prepare($sql);
