@@ -2,6 +2,11 @@
 
 require_once 'config.php';
 
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/debug_servicos.log');
+error_reporting(E_ALL);
+
 try {
 
     $pdo = new PDO(
@@ -16,10 +21,8 @@ try {
             PDO::ATTR_EMULATE_PREPARES   => false, // vai devolver valores inteiros como númericos
         ]
     );
-} catch (PDOException $e) {
+} catch (Throwable $e) {   
     http_response_code(500);
-    header("Content-Type: application/json; charset=utf-8");
-    error_log("Erro de conexão: " . $e->getMessage()); 
-    echo json_encode(['erro' => 'Falha ao conectar ao banco de dados']);
-    exit;
+    error_log($e->getMessage());
+    echo json_encode(['erro' => 'Falha ao buscar dados']);
 }

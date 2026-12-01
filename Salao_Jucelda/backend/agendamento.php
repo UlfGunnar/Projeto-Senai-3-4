@@ -224,8 +224,6 @@ try {
         $idSalvo = (int) $pdo->lastInsertId();
     }
 
-    sincronizarVinculosAgendamento($pdo, $idSalvo, $fkServico, $fkFuncionario);
-
     $pdo->commit();
 
     responder(true, [

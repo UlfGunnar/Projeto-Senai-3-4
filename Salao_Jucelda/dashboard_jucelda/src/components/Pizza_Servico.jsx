@@ -2,7 +2,6 @@ import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recha
 import { useApi } from "../useAPI";
 import Card from "./Card";
 
-// Verde do sistema primeiro; depois cores de apoio para manter as fatias distinguíveis
 const Cores = [
   "#2f7047", "#3498DB", "#F1C40F", "#9B59B6", "#E67E22",
   "#1ABC9C", "#E84393", "#34495E", "#E74C3C", "#95A5A6",

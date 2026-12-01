@@ -1,20 +1,30 @@
-<?php 
-    Header("Content-Type: application/json; charset=utf-8");
-    require "conexao.php";
+<?php
+header("Content-Type: application/json; charset=utf-8");
+require "conexao.php";
 
-    try {
-        $sql = "SELECT 
-	                s.nome_servico,
-                    Count(a.fk_servico) as quantidade_servico
-                From servico as s
-                Inner Join agendamento as a on a.fk_servico = s.pk_servico
-                Group by s.nome_servico;";
+try {
+    $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int)$_GET['ano'] : null;
 
-        echo json_encode($pdo->query($sql)->fetchAll(), JSON_NUMERIC_CHECK);
-        
-    } catch (PDOException $e) {
-        http_response_code(500);
-        error_log($e->getMessage());
-        echo json_encode(['erro' => 'Falha ao buscar dados']);
+    $sql = "SELECT s.pk_servico,
+                   s.nome_servico,
+                   COUNT(a.fk_servico) AS quantidade_servico
+            FROM servico AS s
+            INNER JOIN agendamento AS a ON a.fk_servico = s.pk_servico";
+
+    $params = [];
+    if ($ano !== null) {
+        $sql .= " WHERE YEAR(a.data_agendamento) = :ano";
+        $params[':ano'] = $ano;
     }
-?> 
+
+    $sql .= " GROUP BY s.pk_servico, s.nome_servico";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    echo json_encode($stmt->fetchAll(), JSON_NUMERIC_CHECK);
+} catch (PDOException $e) {
+    http_response_code(500);
+    error_log($e->getMessage());
+    echo json_encode(['erro' => 'Falha ao buscar dados']);
+}
