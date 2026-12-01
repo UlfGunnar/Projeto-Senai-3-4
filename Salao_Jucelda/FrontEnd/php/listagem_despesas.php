@@ -92,8 +92,8 @@ try {
                     <?php foreach ($despesas as $d): ?>
                         <?php
                             $produto    = $d['nome_produto'] ?? '—';
-                            $preco      = formatarMoeda($d['preco_produto'] ?? null);
-                            $quantidade = $d['quantidade_produto'] ?? '—';
+                            $preco      = formatarMoeda($d['preco'] ?? null);
+                            $quantidade = $d['quantidade'] ?? '—';
                         ?>
                         <tr>
                             <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
