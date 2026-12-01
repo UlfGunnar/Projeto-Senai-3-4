@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+/* Tokens do padrão visual do Sistema de Gestão do Salão (mesmos valores do CSS do PHP) */
+@theme {
+  --color-fundo: #f5f7f5;
+  --color-texto: #26332b;
+  --color-suave: #59665c;
+  --color-primaria: #2f7047;
+  --color-primaria-escura: #294d35;
+  --color-menu: #e9efe9;
+  --color-menu-ativo: #d3e2d5;
+  --color-borda: #d8e0d9;
+  --color-borda-forte: #b9c7bc;
+  --color-divisor: #e4e9e5;
+  --color-neutro: #87958a;
+  --color-superficie: #f8faf8;
+
+  --radius-card: 5px;
+  --radius-controle: 3px;
+
+  --font-sans: Arial, Helvetica, sans-serif;
+
+  /* Abaixo de 700px o menu lateral vira uma barra no topo (variante "menu:" = a partir de 700px) */
+  --breakpoint-menu: 700px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-fundo);
+    color: var(--color-texto);
+  }
+}

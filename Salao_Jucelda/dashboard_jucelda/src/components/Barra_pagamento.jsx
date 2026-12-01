@@ -1,35 +1,35 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import { useApi } from "./../useAPI"
+import { useApi } from "./../useAPI";
+import Card from "./Card";
 
 const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
 function rotuloMes(anoMes) {
-  const [ano, mes] = anoMes.split("/")
-  return `${meses[Number(mes) - 1]}/${ano.slice(2)}`;                                                                                 
+  const [ano, mes] = anoMes.split("/");
+  return `${meses[Number(mes) - 1]}/${ano.slice(2)}`;
 }
 
 export default function GraficoBarras() {
-  const {dados, erro, carregando} = useApi("Receita_bruta_mensal.php");
+  const { dados, erro, carregando } = useApi("Receita_bruta_mensal.php");
 
-  if (carregando) return <p>Carregando...</p>;
-  if (erro) return <p>Erro: {erro}</p>;
-  if (!dados || dados.length === 0) return <p>Sem dados para exibir.</p>
+  if (carregando) return <p className="text-suave">Carregando...</p>;
+  if (erro) return <p className="text-suave">Erro: {erro}</p>;
+  if (!dados || dados.length === 0) return <p className="text-suave">Sem dados para exibir.</p>;
 
-    return (
-        <div className="h-72 w-full rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <h2>Gráfico da Receita Bruta por mês</h2>
-            
-            <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={dados}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-                    <XAxis dataKey="mes_ano" tickFormatter={rotuloMes}/>
-                    <YAxis/>
-                    <Tooltip tickFormatter={rotuloMes}/>
-                    <Legend/>
-
-                    <Bar dataKey="total_receita_bruta" name="Receita Bruta" fill="#13c749" radius={[4, 4, 0,0]}/>
-                </BarChart>
-            </ResponsiveContainer>
-        </div>
-    );
+  return (
+    <Card titulo="Receita bruta por mês" className="flex h-96 flex-col">
+      <div className="min-h-0 flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={dados}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#d8e0d9" vertical={false} />
+            <XAxis dataKey="mes_ano" tickFormatter={rotuloMes} stroke="#59665c" />
+            <YAxis stroke="#59665c" />
+            <Tooltip labelFormatter={rotuloMes} />
+            <Legend />
+            <Bar dataKey="total_receita_bruta" name="Receita Bruta" fill="#2f7047" radius={[3, 3, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </Card>
+  );
 }

@@ -1,70 +1,68 @@
-import KPI_valor_receber  from "./components/KPI_valor_receber"
-import KPI_receita_bruta  from "./components/KPI_receita_bruta"
-import KPI_despesas       from "./components/KPI_despesas";
-import KPI_lucro          from "./components/KPI_lucro";
-import Grafico_linha      from "./components/Linha_clientes_atendidos"
-import Grafico_barra      from "./components/Barra_pagamento"
-import Grafico_pizza      from "./components/Pizza_Servico"
-import { useApi }         from "./useAPI"
+import KPI_valor_receber from "./components/KPI_valor_receber";
+import KPI_receita_bruta from "./components/KPI_receita_bruta";
+import KPI_despesas from "./components/KPI_despesas";
+import KPI_lucro from "./components/KPI_lucro";
+import Grafico_linha from "./components/Linha_clientes_atendidos";
+import Grafico_barra from "./components/Barra_pagamento";
+import Grafico_pizza from "./components/Pizza_Servico";
+import Layout from "./components/Layout";
+import Card from "./components/Card";
+import { useApi } from "./useAPI";
 import { useState } from "react";
 
+const ANOS = [2023, 2024, 2025, 2026];
+
 export default function App() {
-  const {dados: kpis, erro, carregando} = useApi("KPI.php")
+  const { dados: kpis, erro, carregando } = useApi("KPI.php");
 
-  const [ano, setAno] = useState("")
+  const [ano, setAno] = useState("");
 
-  const query = ano ? `ano=?${ano}` : ""
+  // eslint-disable-next-line no-unused-vars
+  const query = ano ? `ano=?${ano}` : "";
 
-  const ANOS = [2023, 2024, 2025, 2026]
+  return (
+    <Layout>
+      <Card titulo="Dashboard">
+        <p className="mb-5 text-suave">Resumo financeiro e atendimentos do salão.</p>
 
-  return <div>
-    <div className="flex items-center gap-2 px-6 pt-6">
-      <label htmlFor="ano">Ano: </label>
-      <select id="ano" value={ano} onChange={(e) => setAno(e.target.value)} className="border rounded px-2 py-1">
-        <option value="">Todos</option>
-        {ANOS.map((a) => (
-          <option key={a} value={a}>{a}</option>
-        ))}
-      </select>
-    </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label htmlFor="ano" className="font-semibold">Ano</label>
+          <select
+            id="ano"
+            value={ano}
+            onChange={(e) => setAno(e.target.value)}
+            className="min-h-10 rounded-controle border border-borda-forte bg-white px-2.5 py-2 text-texto focus:border-primaria focus:outline-2 focus:outline-menu-ativo"
+          >
+            <option value="">Todos</option>
+            {ANOS.map((a) => (
+              <option key={a} value={a}>{a}</option>
+            ))}
+          </select>
+        </div>
+      </Card>
 
-    <div className="flex flex-col gap-4 p-6 lg:flex-row">
-      <div className="flex flex-col gap-4 lg:w-64">
-        {carregando && <p>Carregando KPIs...</p>}
-        {erro && <p>Erro nos KPIs: {erro}</p>}
+      <div className="flex flex-col gap-4 lg:flex-row">
+        <div className="flex flex-col gap-4 lg:w-64 lg:shrink-0">
+          {carregando && <p className="text-suave">Carregando KPIs...</p>}
+          {erro && <p className="text-suave">Erro nos KPIs: {erro}</p>}
 
-        {kpis && (
-          <>
-            {/* KPI do valor a receber */}
-            <KPI_valor_receber valor={kpis.Valor_receber}/>
+          {kpis && (
+            <>
+              <KPI_valor_receber valor={kpis.Valor_receber} />
+              <KPI_receita_bruta valor={kpis.Receita_bruta} />
+              <KPI_despesas valor={kpis.Valor_despesa} />
+              <KPI_lucro valor={kpis.Valor_lucro} />
+            </>
+          )}
+        </div>
 
-            {/* KPI da receita bruta */}
-            <KPI_receita_bruta valor={kpis.Receita_bruta}/>
-
-            {/* KPI do valor das despesas */}
-            <KPI_despesas valor={kpis.Valor_despesa}/>
-
-            {/* KPI do valor de lucro */}
-            <KPI_lucro valor={kpis.Valor_lucro}/>
-          </>
-        )}
-        
+        <div className="min-w-0 flex-1">
+          <Grafico_pizza />
+        </div>
       </div>
 
-      <div className="flex-1">
-        {/* Gráfico em pizza para mostrar a porcentagem da solicitação de cada serviço */}
-        <Grafico_pizza />
-      </div>
-    </div>
-
-    
-    
-    {/* Gráfico de linha dos clientes atendidos por mês */}
-    <Grafico_linha />
-
-    {/* Gráfico em barra mostrando a receita bruta por mês */}
-    <Grafico_barra/>
-
-    
-  </div>;
+      <Grafico_linha />
+      <Grafico_barra />
+    </Layout>
+  );
 }
