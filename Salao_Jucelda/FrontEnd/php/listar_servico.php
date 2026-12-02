@@ -89,8 +89,9 @@ try {
                                 <td><?= e(formatarTempo($s['tempo'] ?? null)) ?></td>
                                 <td class="num"><?= e(formatarMoeda($s['valor_servico'] ?? null)) ?></td>
                                 <td>
-                                    <form action="">
-
+                                    <form action="" method="post">
+                                        <label for=""></label>
+                                        <button type="submit"></button>
                                     </form>
                                     <form action="">
                                         

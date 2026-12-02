@@ -13,7 +13,7 @@ try {
 
     $params = [];
     if ($ano !== null) {
-        $sql .= " WHERE YEAR(a.data_agendamento) = :ano";
+        $sql .= " WHERE YEAR(a.data_marcada) = :ano";
         $params[':ano'] = $ano;
     }
 
