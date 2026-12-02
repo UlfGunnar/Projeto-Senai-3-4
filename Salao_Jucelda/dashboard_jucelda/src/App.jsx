@@ -13,11 +13,11 @@ import { useState } from "react";
 const ANOS = [2023, 2024, 2025, 2026];
 
 export default function App() {
+  const [ano, setAno] = useState("");
+
   const query = ano ? `ano=${ano}` : "";
 
   const { dados: kpis, erro, carregando } = useApi("KPI.php", query);
-
-  const [ano, setAno] = useState("");
 
   return (
     <Layout>
