@@ -1,20 +1,30 @@
 <?php
-    Header("Content-Type: application/json; charset=utf-8");
-    require "conexao.php";
-    
-    try {
-        $sql = "Select
-	                Count(pk_agendamento) 				as total_clientes,
-                    date_format(data_marcada, '%Y/%m') 	as ano_mes
-                From agendamento
-                Where status = 'Concluido'
-                Group by ano_mes
-                Order by ano_mes;";
+    header("Content-Type: application/json; charset=utf-8");
+    require __DIR__ . "/conexao.php";
 
-        echo json_encode($pdo->query($sql)->fetchAll(), JSON_NUMERIC_CHECK);
-    } catch(PDOException $e) {
+    try {
+        $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int) $_GET['ano'] : null;
+
+        $sql = "SELECT COUNT(pk_agendamento)             AS total_clientes,
+                       DATE_FORMAT(data_marcada, '%Y/%m') AS ano_mes
+                FROM agendamento
+                WHERE status = 'Concluido'";
+
+        $params = [];
+        if ($ano !== null) {
+            $sql .= " AND YEAR(data_marcada) = :ano";
+            $params[':ano'] = $ano;
+        }
+
+        $sql .= " GROUP BY ano_mes
+                  ORDER BY ano_mes";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
+
+        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC), JSON_NUMERIC_CHECK);
+    } catch (PDOException $e) {
         http_response_code(500);
         error_log($e->getMessage());
         echo json_encode(['erro' => 'Falha ao buscar dados']);
     }
-?>
