@@ -4,9 +4,9 @@ const MENU = [
   { rotulo: "Dashboard", href: "/dashboard_jucelda/", atual: true },
   { rotulo: "Cadastro", href: "/FrontEnd/html/cadastro.html" },
   { rotulo: "Agendamento", href: "/FrontEnd/html/agendamento.html" },
-  { rotulo: "Listagem de agendamentos", href: "/FrontEnd/html/listagem_agendamentos.html" },
-  { rotulo: "Criar despesa", href: "/FrontEnd/html/criar_despesa.html" },
-  { rotulo: "Listagem de despesas", href: "/FrontEnd/html/listagem_despesas.html" },
+  { rotulo: "Listagem de agendamentos", href: "/FrontEnd/html/listagem.html" },
+  { rotulo: "Criar despesa", href: "/FrontEnd/html/Despesas.html" },
+  { rotulo: "Listagem de despesas", href: "/FrontEnd/php/listagem_despesas.php" },
 ];
 
 export default function Layout({ children }) {
