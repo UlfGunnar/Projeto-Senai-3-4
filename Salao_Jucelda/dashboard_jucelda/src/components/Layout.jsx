@@ -2,17 +2,17 @@
 // ATENÇÃO: ajuste os href abaixo para os caminhos reais das suas páginas PHP.
 const MENU = [
   { rotulo: "Dashboard", href: "/dashboard_jucelda/", atual: true },
-  { rotulo: "Cadastro", href: "/FrontEnd/php/cadastro.php" },
-  { rotulo: "Agendamento", href: "/FrontEnd/php/agendamento.php" },
-  { rotulo: "Listagem de agendamentos", href: "/FrontEnd/php/listagem_agendamentos.php" },
-  { rotulo: "Criar despesa", href: "/FrontEnd/php/criar_despesa.php" },
-  { rotulo: "Listagem de despesas", href: "/FrontEnd/php/listagem_despesas.php" },
+  { rotulo: "Cadastro", href: "/FrontEnd/html/cadastro.html" },
+  { rotulo: "Agendamento", href: "/FrontEnd/html/agendamento.html" },
+  { rotulo: "Listagem de agendamentos", href: "/FrontEnd/html/listagem_agendamentos.html" },
+  { rotulo: "Criar despesa", href: "/FrontEnd/html/criar_despesa.html" },
+  { rotulo: "Listagem de despesas", href: "/FrontEnd/html/listagem_despesas.html" },
 ];
 
 export default function Layout({ children }) {
   return (
     <>
-      <header className="relative z-10 flex min-h-[72px] flex-col items-stretch bg-primaria px-3.5 py-2 text-white menu:min-h-[82px] menu:flex-row menu:items-center menu:px-6 menu:py-2.5">
+      <header className="sticky top-0 z-10 flex min-h-[72px] flex-col items-stretch bg-primaria px-3.5 py-2 text-white menu:min-h-[82px] menu:flex-row menu:items-center menu:px-6 menu:py-2.5">
         <a href="/" className="inline-flex items-center gap-3.5 text-inherit no-underline">
           <h1 className="m-0 text-[17px] font-semibold menu:text-[21px]">
             Sistema de Gestão do Salão
