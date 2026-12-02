@@ -1,22 +1,31 @@
-<?php 
-    Header("Content-type: application/json; charset=utf-8");
-    require "conexao.php";
+<?php
+header("Content-Type: application/json; charset=utf-8");
+require "conexao.php";
 
-    try {
-        $sql = "Select 
-                    date_format(a.data_marcada, '%Y/%m')    as mes_ano, 
-                    Sum(s.valor_servico)                    as total_receita_bruta 
-                From agendamento as a 
-                Inner Join servico_agendamento as sa on a.pk_agendamento = sa.fk_agendamento 
-                Inner Join servico as s on s.pk_servico = sa.fk_servico 
-                Where Status = 'Concluido' 
-                Group by mes_ano 
-                Order by mes_ano;";
+try {
+    $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int)$_GET['ano'] : null;
 
-        echo json_encode($pdo->query($sql)->fetchAll(), JSON_NUMERIC_CHECK);
-    } catch(PDOException $e) {
-        http_response_code(500);
-        error_log($e->getMessage());
-        echo json_encode(['erro' => 'Falha ao buscar dados']);
+    $sql = "SELECT
+                DATE_FORMAT(a.data_marcada, '%Y/%m') AS mes_ano,
+                SUM(s.valor_servico)                 AS total_receita_bruta
+            FROM agendamento AS a
+            INNER JOIN servico AS s ON s.pk_servico = a.fk_servico
+            WHERE Status = 'Concluido'";
+
+    $params = [];
+    if ($ano !== null) {
+        $sql .= " AND YEAR(a.data_marcada) = :ano";
+        $params[':ano'] = $ano;
     }
-?>
+
+    $sql .= " GROUP BY mes_ano ORDER BY mes_ano";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    echo json_encode($stmt->fetchAll(), JSON_NUMERIC_CHECK);
+} catch (PDOException $e) {
+    http_response_code(500);
+    error_log($e->getMessage());
+    echo json_encode(['erro' => 'Falha ao buscar dados']);
+}
