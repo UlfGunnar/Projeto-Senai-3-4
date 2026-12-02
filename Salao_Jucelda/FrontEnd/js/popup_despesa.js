@@ -1,31 +1,4 @@
 (() => {
-    const style = document.createElement('style');
-    style.textContent = `
-        .popup-despesa {
-            border: none;
-            border-radius: 10px;
-            padding: 20px 24px;
-            max-width: 440px;
-            width: calc(100% - 32px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-            font-family: inherit;
-        }
-        .popup-despesa::backdrop {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        .popup-despesa.sucesso { border-top: 5px solid #1e8e3e; }
-        .popup-despesa.erro { border-top: 5px solid #d93025; }
-        .popup-despesa h3 { margin: 0 0 10px; }
-        .popup-despesa p { margin: 0 0 14px; line-height: 1.45; }
-        .popup-despesa ul { margin: 0 0 16px; padding-left: 20px; line-height: 1.5; }
-        .popup-despesa-acoes {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 12px;
-        }
-    `;
-    document.head.appendChild(style);
-
     const dialog = document.createElement('dialog');
     dialog.className = 'popup-despesa';
     dialog.innerHTML = `

@@ -96,10 +96,12 @@
 
 		if (params.get('sucesso') === '1') {
 			aviso.textContent = 'Agendamento criado com sucesso!';
+			aviso.className = 'mensagem-sucesso';
 			aviso.hidden = false;
 		} else if (params.get('sucesso') === '0') {
 			const erro = params.get('erro') || 'Verifique os dados informados.';
 			aviso.textContent = 'Erro ao salvar agendamento: ' + erro;
+			aviso.className = 'mensagem-erro';
 			aviso.hidden = false;
 		}
 	</script>

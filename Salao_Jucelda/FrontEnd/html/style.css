@@ -507,3 +507,367 @@ main {
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ===== Complementos: apenas o que não tinha estilo correspondente ===== */
+
+/* index.html */
+.boas-vindas {
+	width: min(100%, 620px);
+	margin: 32px auto;
+	padding: 28px;
+	border: 1px solid #d8e0d9;
+	border-radius: 5px;
+	background: #fff;
+}
+
+.boas-vindas h2 {
+	margin: 0 0 12px;
+	color: #2f7047;
+	font-size: 24px;
+}
+
+.boas-vindas p {
+	margin: 0;
+}
+
+.boas-vindas a {
+	color: #2f7047;
+	font-weight: 600;
+}
+
+/* agendamento.html: mensagem de retorno */
+.agendamento [role="status"]:not([hidden]) {
+	margin: 0 0 20px;
+	padding: 10px 14px;
+	border: 1px solid #b9c7bc;
+	border-left: 4px solid #2f7047;
+	border-radius: 3px;
+	background: #e9efe9;
+	color: #294d35;
+}
+
+.agendamento [role="status"].mensagem-erro:not([hidden]) {
+	border-color: #e3b3ae;
+	border-left-color: #b3261e;
+	background: #fbeeed;
+	color: #7a1f19;
+}
+
+/* Despesas.html: grupo do produto */
+.agendamento fieldset {
+	min-width: 0;
+	margin: 0 0 17px;
+	padding: 16px 16px 0;
+	border: 1px solid #d8e0d9;
+	border-radius: 4px;
+}
+
+.agendamento legend {
+	padding: 0 8px;
+	color: #2f7047;
+	font-weight: 600;
+}
+
+.agendamento fieldset > div {
+	margin-bottom: 17px;
+}
+
+/* listagem.html: alterar status dentro do popover */
+.status-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #e4e9e5;
+}
+
+.status-editor label {
+	font-weight: 600;
+}
+
+.status-editor select {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 10px;
+	border: 1px solid #b9c7bc;
+	border-radius: 3px;
+	background: #fff;
+	color: #26332b;
+	font: inherit;
+}
+
+.status-editor select:focus {
+	border-color: #2f7047;
+	outline: 2px solid #d3e2d5;
+}
+
+.status-editor button {
+	min-height: 40px;
+	padding: 9px 16px;
+	border: 1px solid #2f7047;
+	border-radius: 3px;
+	background: #2f7047;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+.status-editor button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.status-editor small {
+	color: #59665c;
+}
+
+/* Tabelas (listagem de despesas e de serviços) */
+.data-list {
+	max-width: 1200px;
+}
+
+.table-wrapper {
+	overflow-x: auto;
+	border: 1px solid #d8e0d9;
+	border-radius: 5px;
+	background: #fff;
+}
+
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #e4e9e5;
+	text-align: left;
+	vertical-align: middle;
+}
+
+.data-table thead th {
+	background: #2f7047;
+	color: #fff;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+	background: #f8faf8;
+}
+
+.data-table tbody tr:hover {
+	background: #e9efe9;
+}
+
+.data-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.data-table .num {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.data-table .empty-row {
+	padding: 22px 12px;
+	color: #59665c;
+	text-align: center;
+}
+
+.status-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.status-badge.pago {
+	background: #d3e2d5;
+	color: #294d35;
+}
+
+.status-badge.pendente {
+	background: #f3e3c3;
+	color: #6b4a0a;
+}
+
+.table-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.table-actions form {
+	margin: 0;
+}
+
+.table-actions button {
+	min-height: 32px;
+	padding: 5px 12px;
+	border: 1px solid #2f7047;
+	border-radius: 3px;
+	background: #2f7047;
+	color: #fff;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.table-actions .button-secondary {
+	border-color: #87958a;
+	background: #fff;
+	color: #344139;
+}
+
+/* Janelas (dialog): aviso de despesa e edição de despesa */
+.popup-despesa,
+.modal-editar {
+	width: calc(100% - 32px);
+	padding: 20px 24px;
+	border: 1px solid #cbd6cd;
+	border-radius: 5px;
+	background: #fff;
+	color: #26332b;
+	font: inherit;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.popup-despesa {
+	max-width: 440px;
+}
+
+.modal-editar {
+	max-width: 460px;
+}
+
+.popup-despesa::backdrop,
+.modal-editar::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.popup-despesa.sucesso {
+	border-top: 5px solid #2f7047;
+}
+
+.popup-despesa.erro {
+	border-top: 5px solid #b3261e;
+}
+
+.popup-despesa h3,
+.modal-editar h3 {
+	margin: 0 0 12px;
+	color: #2f7047;
+	font-size: 19px;
+}
+
+.popup-despesa.erro h3 {
+	color: #b3261e;
+}
+
+.popup-despesa p {
+	margin: 0 0 14px;
+	line-height: 1.45;
+}
+
+.popup-despesa ul {
+	margin: 0 0 16px;
+	padding-left: 20px;
+	line-height: 1.5;
+}
+
+.popup-despesa-acoes,
+.acoes-modal {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.popup-despesa-acoes button,
+.acoes-modal button {
+	min-height: 40px;
+	padding: 9px 16px;
+	border: 1px solid #2f7047;
+	border-radius: 3px;
+	background: #2f7047;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+
+.acoes-modal .button-secondary {
+	border-color: #87958a;
+	background: #fff;
+	color: #344139;
+}
+
+.modal-editar form > div {
+	margin-bottom: 14px;
+}
+
+.modal-editar .acoes-modal {
+	margin-bottom: 0;
+}
+
+.modal-editar label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+
+.modal-editar input,
+.modal-editar select {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 10px;
+	border: 1px solid #b9c7bc;
+	border-radius: 3px;
+	background: #fff;
+	color: #26332b;
+	font: inherit;
+}
+
+.modal-editar input:focus,
+.modal-editar select:focus {
+	border-color: #2f7047;
+	outline: 2px solid #d3e2d5;
+}
+
+.modal-editar hr {
+	margin: 16px 0;
+	border: 0;
+	border-top: 1px solid #e4e9e5;
+}
+
+.modal-editar h4 {
+	margin: 0 0 12px;
+	color: #2f7047;
+	font-size: 16px;
+}
+
+@media (max-width: 700px) {
+	.boas-vindas {
+		width: 100%;
+		margin: 20px auto;
+		padding: 20px;
+	}
+
+	.data-table {
+		font-size: 13px;
+	}
+
+	.data-table th,
+	.data-table td {
+		padding: 8px;
+	}
+
+	.popup-despesa,
+	.modal-editar {
+		padding: 16px;
+	}
+}

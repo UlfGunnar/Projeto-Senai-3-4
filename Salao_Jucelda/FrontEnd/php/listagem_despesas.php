@@ -44,123 +44,113 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listagem de Despesas</title>
-    <style>
-        .modal-editar {
-            border: none;
-            border-radius: 10px;
-            padding: 20px 24px;
-            max-width: 460px;
-            width: calc(100% - 32px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-        }
-        .modal-editar::backdrop {
-            background: rgba(0, 0, 0, 0.5);
-        }
-        .modal-editar form > div {
-            margin-bottom: 10px;
-        }
-        .acoes-modal {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 16px;
-        }
-    </style>
+    <title>Listagem de despesas | Sistema de Gestão do Salão</title>
+    <link rel="stylesheet" href="../html/style.css">
 </head>
 <body>
-    <header>
-        <h1>Sistema de Gestão do Salão</h1>
-        <nav aria-label="Navegação principal">
+    <header class="site-header">
+        <a class="brand" href="../html/index.html">
+            <img src="../Images/logo_sem_fundo.png" alt="Logo do Salão Jucelda">
+            <h1>Sistema de Gestão do Salão</h1>
+        </a>
+        <nav class="sidebar" aria-label="Navegação principal">
             <ul>
+                <li><a href="../html/index.html">Login</a></li>
                 <li><a href="../html/home.html">Home</a></li>
                 <li><a href="../html/cadastro.html">Cadastro</a></li>
                 <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
                 <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
                 <li><a href="../html/Despesas.html">Criar Despesa</a></li>
+                <li><a href="listagem_despesas.php" aria-current="page">Listagem de Despesas</a></li>
                 <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+                <li><a href="listar_servico.php">Servicos</a></li>
             </ul>
         </nav>
     </header>
-    <main>
-        <h2>Listagem de Despesas</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Tipo</th>
-                    <th scope="col">Categoria</th>
-                    <th scope="col">Produto</th>
-                    <th scope="col">Preço do produto</th>
-                    <th scope="col">Quantidade</th>
-                    <th scope="col">Valor</th>
-                    <th scope="col">Data de criação</th>
-                    <th scope="col">Data de pagamento</th>
-                    <th scope="col">Pago</th>
-                    <th scope="col">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if ($erro !== null): ?>
-                    <tr>
-                        <td colspan="10"><?= e($erro) ?></td>
-                    </tr>
-                <?php elseif (empty($despesas)): ?>
-                    <tr>
-                        <td colspan="10">Nenhuma despesa cadastrada.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($despesas as $d): ?>
-                        <?php
-                            $categoria  = $d['categoria'] ?? '—';
-                            $produto    = $d['nome_produto'] ?? '—';
-                            $preco      = formatarMoeda($d['preco'] ?? null);
-                            $quantidade = $d['quantidade'] ?? '—';
-                            $valorFmt   = formatarMoeda($d['valor_despesa'] ?? 0);
-                        ?>
-                        <tr>
-                            <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
-                            <td><?= e($categoria) ?></td>
-                            <td><?= e($produto) ?></td>
-                            <td><?= e($preco) ?></td>
-                            <td><?= e((string) $quantidade) ?></td>
-                            <td><?= e($valorFmt) ?></td>
-                            <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
-                            <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
-                            <td><?= !empty($d['pago']) ? 'Sim' : 'Não' ?></td>
-                            <td>
-                                <button
-                                    type="button"
-                                    class="btn-editar"
-                                    data-id="<?= (int) ($d['pk_despesa'] ?? 0) ?>"
-                                    data-tipo="<?= e($d['tipo_despesa'] ?? 'DF') ?>"
-                                    data-categoria="<?= e($d['categoria'] ?? '') ?>"
-                                    data-valor="<?= e((string) ($d['valor_despesa'] ?? '')) ?>"
-                                    data-data="<?= e($d['data_criacao'] ?? '') ?>"
-                                    data-produto="<?= e($d['nome_produto'] ?? '') ?>"
-                                    data-preco="<?= e((string) ($d['preco'] ?? '')) ?>"
-                                    data-quantidade="<?= e((string) ($d['quantidade'] ?? '')) ?>"
-                                >Editar</button>
 
-                                <?php if (empty($d['pago'])): ?>
-                                    <form
-                                        action="../../backend/Actions/pagar_despesa.php"
-                                        method="post"
-                                        style="display:inline;"
-                                    >
-                                        <input type="hidden" name="pk_despesa" value="<?= (int) ($d['pk_despesa'] ?? 0) ?>">
-                                        <button type="submit">Pagar</button>
-                                    </form>
-                                <?php endif; ?>
-                            </td>
+    <main class="appointment-list data-list">
+        <h2>Listagem de despesas</h2>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Produto</th>
+                        <th scope="col">Preço do produto</th>
+                        <th scope="col">Quantidade</th>
+                        <th scope="col">Valor</th>
+                        <th scope="col">Data de criação</th>
+                        <th scope="col">Data de pagamento</th>
+                        <th scope="col">Pago</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ($erro !== null): ?>
+                        <tr>
+                            <td class="empty-row" colspan="10"><?= e($erro) ?></td>
                         </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                    <?php elseif (empty($despesas)): ?>
+                        <tr>
+                            <td class="empty-row" colspan="10">Nenhuma despesa cadastrada.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($despesas as $d): ?>
+                            <?php
+                                $categoria  = $d['categoria'] ?? '—';
+                                $produto    = $d['nome_produto'] ?? '—';
+                                $preco      = formatarMoeda($d['preco'] ?? null);
+                                $quantidade = $d['quantidade'] ?? '—';
+                                $valorFmt   = formatarMoeda($d['valor_despesa'] ?? 0);
+                                $pago       = !empty($d['pago']);
+                            ?>
+                            <tr>
+                                <td><?= e(formatarTipoDespesa($d['tipo_despesa'] ?? null)) ?></td>
+                                <td><?= e($categoria) ?></td>
+                                <td><?= e($produto) ?></td>
+                                <td class="num"><?= e($preco) ?></td>
+                                <td class="num"><?= e((string) $quantidade) ?></td>
+                                <td class="num"><?= e($valorFmt) ?></td>
+                                <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
+                                <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
+                                <td><span class="status-badge <?= $pago ? 'pago' : 'pendente' ?>"><?= $pago ? 'Sim' : 'Não' ?></span></td>
+                                <td>
+                                    <div class="table-actions">
+                                        <button
+                                            type="button"
+                                            class="btn-editar button-secondary"
+                                            data-id="<?= (int) ($d['pk_despesa'] ?? 0) ?>"
+                                            data-tipo="<?= e($d['tipo_despesa'] ?? 'DF') ?>"
+                                            data-categoria="<?= e($d['categoria'] ?? '') ?>"
+                                            data-valor="<?= e((string) ($d['valor_despesa'] ?? '')) ?>"
+                                            data-data="<?= e($d['data_criacao'] ?? '') ?>"
+                                            data-produto="<?= e($d['nome_produto'] ?? '') ?>"
+                                            data-preco="<?= e((string) ($d['preco'] ?? '')) ?>"
+                                            data-quantidade="<?= e((string) ($d['quantidade'] ?? '')) ?>"
+                                        >Editar</button>
+
+                                        <?php if (!$pago): ?>
+                                            <form
+                                                action="../../backend/Actions/pagar_despesa.php"
+                                                method="post"
+                                            >
+                                                <input type="hidden" name="pk_despesa" value="<?= (int) ($d['pk_despesa'] ?? 0) ?>">
+                                                <button type="submit">Pagar</button>
+                                            </form>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <!-- Modal de edição de despesa e produto -->
@@ -212,7 +202,7 @@ try {
             </div>
 
             <div class="acoes-modal">
-                <button type="button" id="btn-fechar-editar">Cancelar</button>
+                <button class="button-secondary" type="button" id="btn-fechar-editar">Cancelar</button>
                 <button type="submit">Salvar alterações</button>
             </div>
         </form>

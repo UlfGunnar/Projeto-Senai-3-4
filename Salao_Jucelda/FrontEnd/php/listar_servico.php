@@ -34,56 +34,66 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listagem de Serviços</title>
+    <title>Listagem de serviços | Sistema de Gestão do Salão</title>
+    <link rel="stylesheet" href="../html/style.css">
 </head>
 <body>
-    <header>
-        <h1>Sistema de Gestão do Salão</h1>
-        <nav aria-label="Navegação principal">
+    <header class="site-header">
+        <a class="brand" href="../html/index.html">
+            <img src="../Images/logo_sem_fundo.png" alt="Logo do Salão Jucelda">
+            <h1>Sistema de Gestão do Salão</h1>
+        </a>
+        <nav class="sidebar" aria-label="Navegação principal">
             <ul>
+                <li><a href="../html/index.html">Login</a></li>
                 <li><a href="../html/home.html">Home</a></li>
                 <li><a href="../html/cadastro.html">Cadastro</a></li>
                 <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
                 <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
                 <li><a href="../html/Despesas.html">Criar Despesa</a></li>
+                <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
                 <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+                <li><a href="listar_servico.php" aria-current="page">Servicos</a></li>
             </ul>
         </nav>
     </header>
-    <main>
-        <h2>Listagem de Serviços</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Serviço</th>
-                    <th scope="col">Tempo estimado</th>
-                    <th scope="col">Valor</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php if ($erro !== null): ?>
+
+    <main class="appointment-list data-list">
+        <h2>Listagem de serviços</h2>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <td colspan="3"><?= e($erro) ?></td>
+                        <th scope="col">Serviço</th>
+                        <th scope="col">Tempo estimado</th>
+                        <th scope="col">Valor</th>
                     </tr>
-                <?php elseif (empty($servicos)): ?>
-                    <tr>
-                        <td colspan="3">Nenhum serviço cadastrado.</td>
-                    </tr>
-                <?php else: ?>
-                    <?php foreach ($servicos as $s): ?>
+                </thead>
+                <tbody>
+                    <?php if ($erro !== null): ?>
                         <tr>
-                            <td><?= e($s['nome_servico'] ?? '—') ?></td>
-                            <td><?= e(formatarTempo($s['tempo'] ?? null)) ?></td>
-                            <td><?= e(formatarMoeda($s['valor_servico'] ?? null)) ?></td>
+                            <td class="empty-row" colspan="3"><?= e($erro) ?></td>
                         </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                    <?php elseif (empty($servicos)): ?>
+                        <tr>
+                            <td class="empty-row" colspan="3">Nenhum serviço cadastrado.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($servicos as $s): ?>
+                            <tr>
+                                <td><?= e($s['nome_servico'] ?? '—') ?></td>
+                                <td><?= e(formatarTempo($s['tempo'] ?? null)) ?></td>
+                                <td class="num"><?= e(formatarMoeda($s['valor_servico'] ?? null)) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
     </main>
 </body>
 </html>
