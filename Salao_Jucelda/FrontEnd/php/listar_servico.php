@@ -20,7 +20,6 @@ function formatarTempo(?string $tempo): string
     if ($tempo === null || $tempo === '') {
         return '—';
     }
-    // TIME vem como HH:MM:SS; exibe só HH:MM
     return substr($tempo, 0, 5);
 }
 
@@ -65,12 +64,13 @@ try {
     <main class="appointment-list data-list">
         <h2>Listagem de serviços</h2>
         <div class="table-wrapper">
-            <table class="data-table">
+        </table class="data-table">
                 <thead>
                     <tr>
                         <th scope="col">Serviço</th>
                         <th scope="col">Tempo estimado</th>
                         <th scope="col">Valor</th>
+                        <th scope="col">Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -88,6 +88,14 @@ try {
                                 <td><?= e($s['nome_servico'] ?? '—') ?></td>
                                 <td><?= e(formatarTempo($s['tempo'] ?? null)) ?></td>
                                 <td class="num"><?= e(formatarMoeda($s['valor_servico'] ?? null)) ?></td>
+                                <td>
+                                    <form action="">
+
+                                    </form>
+                                    <form action="">
+                                        
+                                    </form>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

@@ -2,20 +2,35 @@ import { useEffect, useState } from "react";
 
 const API = "/API";
 
-export function useApi(endpoint) {
+export function useApi(endpoint, query = "") {
     const [dados, setDados] = useState(null);
     const [erro, setErro] = useState(null);
-    
-    useEffect(() => {
-        fetch(`${API}/${endpoint}`).then((res) => {
-            if (!res.ok) throw new Error(`Erro ${res.status}`);
-            return res.json();
-        }).then(setDados).catch((e) => setErro(e.message));
-    }, [endpoint]);
+    const [carregando, setCarregando] = useState(true);
 
-    return {
-                dados, 
-                erro, 
-                carregando: !dados && !erro
-            };
+    useEffect(() => {
+        const controller = new AbortController();
+        const url = query ? `${API}/${endpoint}?${query}` : `${API}/${endpoint}`;
+
+        setCarregando(true);
+        setErro(null);
+
+        fetch(url, { signal: controller.signal })
+            .then((res) => {
+                if (!res.ok) throw new Error(`Erro ${res.status}`);
+                return res.json();
+            })
+            .then((json) => {
+                setDados(json);
+                setCarregando(false);
+            })
+            .catch((e) => {
+                if (e.name === "AbortError") return;
+                setErro(e.message);
+                setCarregando(false);
+            });
+
+        return () => controller.abort();
+    }, [endpoint, query]);
+
+    return { dados, erro, carregando };
 }

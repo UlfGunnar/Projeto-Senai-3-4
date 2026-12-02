@@ -13,11 +13,10 @@ import { useState } from "react";
 const ANOS = [2023, 2024, 2025, 2026];
 
 export default function App() {
-  const { dados: kpis, erro, carregando } = useApi("KPI.php");
+  const { dados: kpis, erro, carregando } = useApi("KPI.php", query);
 
   const [ano, setAno] = useState("");
-
-  // eslint-disable-next-line no-unused-vars
+ 
   const query = ano ? `ano=?${ano}` : "";
 
   return (
@@ -57,12 +56,12 @@ export default function App() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <Grafico_pizza />
+          <Grafico_pizza query={query}/>
         </div>
       </div>
 
-      <Grafico_linha />
-      <Grafico_barra />
+      <Grafico_linha query={query}/>
+      <Grafico_barra query={query}/>
     </Layout>
   );
 }

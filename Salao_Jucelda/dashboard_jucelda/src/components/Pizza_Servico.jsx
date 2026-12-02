@@ -7,8 +7,8 @@ const Cores = [
   "#1ABC9C", "#E84393", "#34495E", "#E74C3C", "#95A5A6",
 ];
 
-export default function Pizza_Servico() {
-  const { dados, erro, carregando } = useApi("servicos.php");
+export default function Pizza_Servico({query}) {
+  const { dados, erro, carregando } = useApi("servicos.php", query);
 
   if (carregando) return <p className="text-suave">Carregando...</p>;
   if (erro) return <p className="text-suave">Erro: {erro}</p>;

@@ -9,8 +9,8 @@ function rotuloMes(anoMes) {
   return `${meses[Number(mes) - 1]}/${ano.slice(2)}`; // converte o mês numérico para o nome
 }
 
-export default function GraficoDoisEixos() {
-  const { dados, erro, carregando } = useApi("Clientes_atendidos.php");
+export default function GraficoDoisEixos({query}) {
+  const { dados, erro, carregando } = useApi("Clientes_atendidos.php", query);
 
   if (carregando) return <p className="text-suave">Carregando...</p>;
   if (erro) return <p className="text-suave">Erro: {erro}</p>;

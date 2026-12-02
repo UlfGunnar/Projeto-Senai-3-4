@@ -9,8 +9,8 @@ function rotuloMes(anoMes) {
   return `${meses[Number(mes) - 1]}/${ano.slice(2)}`;
 }
 
-export default function GraficoBarras() {
-  const { dados, erro, carregando } = useApi("Receita_bruta_mensal.php");
+export default function GraficoBarras({query}) {
+  const { dados, erro, carregando } = useApi("Receita_bruta_mensal.php", query);
 
   if (carregando) return <p className="text-suave">Carregando...</p>;
   if (erro) return <p className="text-suave">Erro: {erro}</p>;
