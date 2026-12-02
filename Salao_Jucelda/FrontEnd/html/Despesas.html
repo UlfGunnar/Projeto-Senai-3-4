@@ -5,14 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastro de Despesas</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .popup-despesa {
+            border: none;
+            border-radius: 10px;
+            padding: 20px 24px;
+            max-width: 440px;
+            width: calc(100% - 32px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            font-family: inherit;
+        }
+        .popup-despesa::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .popup-despesa.sucesso {
+            border-top: 5px solid #1e8e3e;
+        }
+        .popup-despesa.erro {
+            border-top: 5px solid #d93025;
+        }
+        .popup-despesa h3 {
+            margin: 0 0 10px;
+        }
+        .popup-despesa p {
+            margin: 0 0 14px;
+            line-height: 1.45;
+        }
+        .popup-despesa ul {
+            margin: 0 0 16px;
+            padding-left: 20px;
+            line-height: 1.5;
+        }
+        .popup-despesa-acoes {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+    </style>
 </head>
 <body>
     <main>
         <h2>Cadastro de Despesa</h2>
-        <form action="../../backend/produto_despesa.php" method="post">
+        <form id="form-despesa" action="../../backend/produto_despesa.php" method="post" novalidate>
             <div>
                 <label for="itipo_despesa">Tipo de Despesa: </label>
-                <select name="tipo_despesa" id="itipo_despesa">
+                <select name="tipo_despesa" id="itipo_despesa" required>
                     <option value="DF">Despesa fixa</option>
                     <option value="DR">Despesa regular</option>
                     <option value="DP">Despesa parcelada</option>
@@ -57,5 +94,113 @@
             <a href="home.html">Cancelar</a>
         </form>
     </main>
+
+    <dialog id="popup-despesa" class="popup-despesa" aria-labelledby="popup-titulo">
+        <h3 id="popup-titulo"></h3>
+        <div id="popup-corpo"></div>
+        <div class="popup-despesa-acoes">
+            <button type="button" id="popup-ok">OK</button>
+        </div>
+    </dialog>
+
+    <script>
+        const dialog = document.getElementById('popup-despesa');
+        const tituloEl = document.getElementById('popup-titulo');
+        const corpoEl = document.getElementById('popup-corpo');
+        const btnOk = document.getElementById('popup-ok');
+
+        btnOk.addEventListener('click', () => dialog.close());
+
+        function abrirPopup(tipo, titulo, mensagens) {
+            dialog.classList.remove('sucesso', 'erro');
+            dialog.classList.add(tipo);
+            tituloEl.textContent = titulo;
+            corpoEl.innerHTML = '';
+
+            const lista = Array.isArray(mensagens)
+                ? mensagens
+                : String(mensagens || '').split('|').map((m) => m.trim()).filter(Boolean);
+
+            if (lista.length > 1) {
+                const ul = document.createElement('ul');
+                lista.forEach((texto) => {
+                    const li = document.createElement('li');
+                    li.textContent = texto;
+                    ul.appendChild(li);
+                });
+                corpoEl.appendChild(ul);
+            } else {
+                const p = document.createElement('p');
+                p.textContent = lista[0] || (tipo === 'sucesso'
+                    ? 'Despesa cadastrada com sucesso!'
+                    : 'Não foi possível cadastrar a despesa.');
+                corpoEl.appendChild(p);
+            }
+
+            dialog.showModal();
+        }
+
+        // 1. Exibe o popup com o resultado retornado pelo PHP
+        const params = new URLSearchParams(window.location.search);
+        const sucesso = params.get('sucesso');
+        const msg = params.get('msg');
+
+        if (sucesso === '1') {
+            abrirPopup('sucesso', 'Sucesso', msg || 'Despesa cadastrada com sucesso!');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        } else if (sucesso === '0') {
+            abrirPopup('erro', 'Não foi possível cadastrar', msg || 'Verifique os dados informados.');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // 2. Validação antes de enviar para mostrar todos os motivos no popup
+        document.getElementById('form-despesa').addEventListener('submit', (evento) => {
+            const erros = [];
+
+            const tipo = document.getElementById('itipo_despesa').value;
+            const categoria = document.getElementById('icategoria').value.trim();
+            const valorRaw = document.getElementById('ivalor_despesa').value.replace(',', '.');
+            const valor = parseFloat(valorRaw);
+            const data = document.getElementById('idata_criacao').value.trim();
+
+            const nomeProd = document.getElementById('inome_produto').value.trim();
+            const precoRaw = document.getElementById('ipreco').value.replace(',', '.');
+            const qtdRaw = document.getElementById('iquantidade').value.trim();
+
+            if (!['DF', 'DR', 'DP'].includes(tipo)) {
+                erros.push('Selecione um tipo de despesa válido.');
+            }
+            if (categoria.length === 0 || categoria.length > 100) {
+                erros.push('A categoria é obrigatória e deve ter no máximo 100 caracteres.');
+            }
+            if (isNaN(valor) || valor <= 0) {
+                erros.push('O valor da despesa deve ser maior que zero.');
+            }
+            if (data === '') {
+                erros.push('Informe a data da despesa.');
+            }
+
+            const temProduto = nomeProd !== '' || precoRaw !== '' || qtdRaw !== '';
+            if (temProduto) {
+                const preco = parseFloat(precoRaw);
+                const qtd = Number(qtdRaw);
+
+                if (nomeProd === '') {
+                    erros.push('Informe o nome do produto.');
+                }
+                if (isNaN(preco) || preco <= 0) {
+                    erros.push('O preço do produto deve ser maior que zero.');
+                }
+                if (qtdRaw === '' || !Number.isInteger(qtd) || qtd < 1) {
+                    erros.push('A quantidade do produto deve ser um número inteiro maior que zero.');
+                }
+            }
+
+            if (erros.length > 0) {
+                evento.preventDefault();
+                abrirPopup('erro', 'Corrija os campos abaixo', erros);
+            }
+        });
+    </script>
 </body>
 </html>
