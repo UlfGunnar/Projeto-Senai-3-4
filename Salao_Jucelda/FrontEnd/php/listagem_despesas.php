@@ -153,7 +153,6 @@ try {
         </div>
     </main>
 
-    <!-- Modal de edição de despesa e produto -->
     <dialog id="modal-editar-despesa" class="modal-editar" aria-labelledby="titulo-editar">
         <h3 id="titulo-editar">Editar Despesa</h3>
         <form id="form-editar-despesa" action="../../backend/Actions/atualizar_despesa.php" method="post">

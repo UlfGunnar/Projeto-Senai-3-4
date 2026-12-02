@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../../API/conexao.php';
-require __DIR__ . '/../../PDO/servico/listar.php';
+require __DIR__ . '/../../PDO/servico/listar_servicos.php';
 
 function e(?string $valor): string
 {
@@ -17,10 +17,7 @@ function formatarMoeda($valor): string
 
 function formatarTempo(?string $tempo): string
 {
-    if ($tempo === null || $tempo === '') {
-        return '—';
-    }
-    return substr($tempo, 0, 5);
+    return ($tempo === null || $tempo === '') ? '—' : substr($tempo, 0, 5);
 }
 
 $servicos = [];
@@ -56,7 +53,8 @@ try {
                 <li><a href="../html/Despesas.html">Criar Despesa</a></li>
                 <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
                 <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
-                <li><a href="listar_servico.php" aria-current="page">Servicos</a></li>
+                <li><a href="../html/criar_servico.html">Criar Serviço</a></li>
+                <li><a href="listar_servico.php" aria-current="page">Serviços</a></li>
             </ul>
         </nav>
     </header>
@@ -64,7 +62,7 @@ try {
     <main class="appointment-list data-list">
         <h2>Listagem de serviços</h2>
         <div class="table-wrapper">
-        </table class="data-table">
+            <table class="data-table">
                 <thead>
                     <tr>
                         <th scope="col">Serviço</th>
@@ -76,26 +74,39 @@ try {
                 <tbody>
                     <?php if ($erro !== null): ?>
                         <tr>
-                            <td class="empty-row" colspan="3"><?= e($erro) ?></td>
+                            <td class="empty-row" colspan="4"><?= e($erro) ?></td>
                         </tr>
                     <?php elseif (empty($servicos)): ?>
                         <tr>
-                            <td class="empty-row" colspan="3">Nenhum serviço cadastrado.</td>
+                            <td class="empty-row" colspan="4">Nenhum serviço cadastrado.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($servicos as $s): ?>
                             <tr>
                                 <td><?= e($s['nome_servico'] ?? '—') ?></td>
-                                <td><?= e(formatarTempo($s['tempo'] ?? null)) ?></td>
-                                <td class="num"><?= e(formatarMoeda($s['valor_servico'] ?? null)) ?></td>
+                                <td class="num"><?= e(formatarTempo($s['tempo_estimado'] ?? null)) ?></td>
+                                <td class="num"><?= e(formatarMoeda($s['valor'] ?? null)) ?></td>
                                 <td>
-                                    <form action="" method="post">
-                                        <label for=""></label>
-                                        <button type="submit"></button>
-                                    </form>
-                                    <form action="">
-                                        
-                                    </form>
+                                    <div class="table-actions">
+                                        <button
+                                            type="button"
+                                            class="btn-editar button-secondary"
+                                            data-id="<?= (int) ($s['pk_servico'] ?? 0) ?>"
+                                            data-nome="<?= e($s['nome_servico'] ?? '') ?>"
+                                            data-tempo="<?= e(formatarTempo($s['tempo_estimado'] ?? null)) ?>"
+                                            data-valor="<?= e((string) ($s['valor'] ?? '')) ?>"
+                                        >Editar</button>
+
+                                        <form
+                                            class="form-excluir"
+                                            action="../../backend/Actions/deletar_servico.php"
+                                            method="post"
+                                            data-nome="<?= e($s['nome_servico'] ?? '') ?>"
+                                        >
+                                            <input type="hidden" name="pk_servico" value="<?= (int) ($s['pk_servico'] ?? 0) ?>">
+                                            <button type="submit">Excluir</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -104,5 +115,66 @@ try {
             </table>
         </div>
     </main>
+
+    <!-- Modal de edição de serviço -->
+    <dialog id="modal-editar-servico" class="modal-editar" aria-labelledby="titulo-editar">
+        <h3 id="titulo-editar">Editar Serviço</h3>
+        <form id="form-editar-servico" action="../../backend/Actions/atualizar_servico.php" method="post">
+            <input type="hidden" name="pk_servico" id="edit-pk_servico">
+
+            <div>
+                <label for="edit-nome_servico">Nome do serviço:</label>
+                <input type="text" name="nome_servico" id="edit-nome_servico" maxlength="100" required>
+            </div>
+
+            <div>
+                <label for="edit-tempo_estimado">Tempo estimado:</label>
+                <input type="time" name="tempo_estimado" id="edit-tempo_estimado" required>
+            </div>
+
+            <div>
+                <label for="edit-valor">Valor (R$):</label>
+                <input type="number" name="valor" id="edit-valor" min="0" step="0.01" required>
+            </div>
+
+            <div class="acoes-modal">
+                <button class="button-secondary" type="button" id="btn-fechar-editar">Cancelar</button>
+                <button type="submit">Salvar alterações</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/popup_servico.js"></script>
+    <script>
+        const modalEditar = document.getElementById('modal-editar-servico');
+
+        document.querySelectorAll('.btn-editar').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('edit-pk_servico').value     = btn.dataset.id;
+                document.getElementById('edit-nome_servico').value   = btn.dataset.nome;
+                document.getElementById('edit-tempo_estimado').value = btn.dataset.tempo;
+                document.getElementById('edit-valor').value          = btn.dataset.valor;
+                modalEditar.showModal();
+            });
+        });
+
+        document.getElementById('btn-fechar-editar').addEventListener('click', () => {
+            modalEditar.close();
+        });
+
+        // Confirmação antes de excluir
+        document.querySelectorAll('.form-excluir').forEach((form) => {
+            form.addEventListener('submit', (evento) => {
+                evento.preventDefault();
+                PopupServico.confirmar(
+                    `Deseja realmente excluir o serviço "${form.dataset.nome}"?`,
+                    () => form.submit()
+                );
+            });
+        });
+
+        // Popup conforme ?sucesso= na URL
+        PopupServico.tratarUrl('atualizar');
+    </script>
 </body>
 </html>

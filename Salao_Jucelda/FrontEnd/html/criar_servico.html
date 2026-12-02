@@ -39,8 +39,7 @@
 
         <div>
           <label for="tempo_estimado">Tempo estimado</label>
-          <input type="time" id="tempo_estimado" name="tempo_estimado"
-                 placeholder="Ex.: 45" min="1" step="1" required>
+          <input type="time" id="tempo_estimado" name="tempo_estimado" required>
         </div>
 
         <div>
@@ -56,6 +55,9 @@
 
       </form>
     </section>
+
+    <script src="../js/popup_servico.js"></script>
+    <script>PopupServico.tratarUrl('criar');</script>
   </main>
 
 </body>

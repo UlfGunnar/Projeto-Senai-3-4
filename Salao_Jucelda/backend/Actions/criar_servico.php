@@ -33,7 +33,7 @@
 
             $servico = new servico();
             $servico->nome_servico   = trim($nome_servico);
-            $servico->tempo_estimado = (int) $tempo_estimado;
+            $servico->tempo_estimado = trim($tempo_estimado); 
             $servico->valor          = (float) str_replace(',', '.', $valor);
 
             salvarServicoDAO($pdo, $servico);
