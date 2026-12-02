@@ -16,16 +16,14 @@
     try {
         $valorReceber = total($pdo, "
             Select Sum(s.valor_servico)
-            From servico_agendamento as sa
-            Inner Join servico as s on sa.fk_servico = s.pk_servico
-            Inner Join agendamento as a on sa.fk_agendamento = a.pk_agendamento
+            From servico as s
+            Inner Join agendamento as a on a.fk_servico = s.pk_servico
             Where a.status = 'Agendado' $filtroAgendamento", $ano);
 
         $receitaBruta = total($pdo, "
             Select Sum(s.valor_servico)
-            From servico_agendamento as sa
-            Inner Join servico as s on sa.fk_servico = s.pk_servico
-            Inner Join agendamento as a on sa.fk_agendamento = a.pk_agendamento
+            From servico as s
+            Inner Join agendamento as a on a.fk_servico = s.pk_servico
             Where a.status = 'Concluido' $filtroAgendamento", $ano);
 
         $valorDespesa = total($pdo, "
