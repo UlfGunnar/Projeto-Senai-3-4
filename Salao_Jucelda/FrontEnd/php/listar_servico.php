@@ -52,7 +52,7 @@ try {
     <nav class="sidebar" aria-label="Navegação principal">
         <ul>
             <li><a href="../html/index.html">Home</a></li>
-            <li><a href="../php/agendamento.php">Criar Agendamento</a></li>
+            <li><a href="agendamento.php">Criar Agendamento</a></li>
             <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
             <li><a href="../html/Despesas.html">Criar Despesa</a></li>
             <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
