@@ -98,7 +98,6 @@ try {
 			<div class="agendamento-actions">
 				<button type="submit">Criar agendamento</button>
 				<button class="button-secondary" type="reset">Limpar formulário</button>
-				<a href="../html/index.html">Cancelar</a>
 			</div>
 		</form>
 	</main>
