@@ -53,23 +53,23 @@ try {
 </head>
 <body>
     <header class="site-header">
-    <a class="brand" href="../html/index.html">
-        <img src="../Images/fundo_novinho.png" alt="Logo do Salão Jucelda">
-        <h1>Sistema de Gestão do Salão</h1>
-    </a>
-    <nav class="sidebar" aria-label="Navegação principal">
-        <ul>
-            <li><a href="../html/index.html">Home</a></li>
-            <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
-            <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
-            <li><a href="../html/Despesas.html">Criar Despesa</a></li>
-            <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
-            <li><a href="../html/criar_servico.html">Criar Serviço</a></li>
-            <li><a href="listar_servico.php">Listagem de Serviços</a></li>
-            <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
-        </ul>
-    </nav>
-</header>
+        <a class="brand" href="../html/index.html">
+            <img src="../Images/fundo_novinho.png" alt="Logo do Salão Jucelda">
+            <h1>Sistema de Gestão do Salão</h1>
+        </a>
+        <nav class="sidebar" aria-label="Navegação principal">
+            <ul>
+                <li><a href="../html/index.html">Home</a></li>
+                <li><a href="../php/agendamento.php">Criar Agendamento</a></li>
+                <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
+                <li><a href="../html/Despesas.html">Criar Despesa</a></li>
+                <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
+                <li><a href="../html/criar_servico.html">Criar Serviço</a></li>
+                <li><a href="listar_servico.php">Listagem de Serviços</a></li>
+                <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
 
     <main class="appointment-list data-list">
         <h2>Listagem de despesas</h2>

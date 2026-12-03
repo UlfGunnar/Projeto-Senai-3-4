@@ -1,3 +1,20 @@
+<?php
+require_once __DIR__ . '/../../API/conexao.php';
+
+$servicos = [];
+$erroServicos = false;
+
+try {
+	$stmt = $pdo->query(
+		'SELECT pk_servico, nome_servico
+		   FROM servico
+		  ORDER BY nome_servico'
+	);
+	$servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+	$erroServicos = true;
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,23 +25,23 @@
 </head>
 <body>
 	<header class="site-header">
-    	<a class="brand" href="index.html">
-			<img src="../Images/fundo_novinho.png" alt="Logo do Salão Jucelda">
-        	<h1>Sistema de Gestão do Salão</h1>
-    	</a>
-    	<nav class="sidebar" aria-label="Navegação principal">
-        	<ul>
-            	<li><a href="index.html">Home</a></li>
-            	<li><a href="agendamento.html">Criar Agendamento</a></li>
-            	<li><a href="listagem.html">Listagem de Agendamentos</a></li>
-            	<li><a href="Despesas.html">Criar Despesa</a></li>
-            	<li><a href="../php/listagem_despesas.php">Listagem de Despesas</a></li>
-            	<li><a href="criar_servico.html">Criar Serviço</a></li>
-            	<li><a href="../php/listar_servico.php">Listagem de Serviços</a></li>
-            	<li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
-        	</ul>
-    	</nav>
-	</header>
+        <a class="brand" href="../html/index.html">
+            <img src="../Images/fundo_novinho.png" alt="Logo do Salão Jucelda">
+            <h1>Sistema de Gestão do Salão</h1>
+        </a>
+        <nav class="sidebar" aria-label="Navegação principal">
+            <ul>
+                <li><a href="../html/index.html">Home</a></li>
+                <li><a href="agendamento.php">Criar Agendamento</a></li>
+                <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
+                <li><a href="../html/Despesas.html">Criar Despesa</a></li>
+                <li><a href="listagem_despesas.php">Listagem de Despesas</a></li>
+                <li><a href="../html/criar_servico.html">Criar Serviço</a></li>
+                <li><a href="listar_servico.php">Listagem de Serviços</a></li>
+                <li><a href="../../dashboard_jucelda/dist/index_dash.html">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
 
 	<main class="agendamento">
 		<h2>Criar agendamento</h2>
@@ -37,19 +54,17 @@
 			</div>
 			<div>
 				<label for="servico">Tipo de serviço</label>
-				<select id="servico" name="servico" required>
-					<option value="">Selecione um serviço</option>
-					<option value="1">Manicure</option>
-					<option value="2">Barba</option>
-					<option value="3">Coloração</option>
-					<option value="4">Corte feminino</option>
-					<option value="5">Escova</option>
-					<option value="6">Hidratação</option>
-					<option value="7">Mechas e luzes</option>
-					<option value="8">Penteado</option>
-					<option value="9">Progressiva</option>
-					<option value="10">Sobrancelha</option>
-					<option value="11">Tratamento capilar</option>
+				<select id="servico" name="servico" required<?= ($erroServicos || !$servicos) ? ' disabled' : '' ?>>
+					<?php if ($erroServicos): ?>
+						<option value="">Erro ao carregar serviços</option>
+					<?php elseif (!$servicos): ?>
+						<option value="">Nenhum serviço cadastrado</option>
+					<?php else: ?>
+						<option value="">Selecione um serviço</option>
+						<?php foreach ($servicos as $servico): ?>
+							<option value="<?= (int) $servico['pk_servico'] ?>"><?= htmlspecialchars($servico['nome_servico'], ENT_QUOTES, 'UTF-8') ?></option>
+						<?php endforeach; ?>
+					<?php endif; ?>
 				</select>
 			</div>
 			<div>
