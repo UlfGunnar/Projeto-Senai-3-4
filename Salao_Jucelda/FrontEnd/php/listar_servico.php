@@ -40,12 +40,12 @@ try {
 <body>
     <header class="site-header">
     <a class="brand" href="../html/index.html">
-        <img src="../Images/logo_sem_fundo.png" alt="Logo do Salão Jucelda">
+        <img src="../Images/fundo_novinho.png" alt="Logo do Salão Jucelda">
         <h1>Sistema de Gestão do Salão</h1>
     </a>
     <nav class="sidebar" aria-label="Navegação principal">
         <ul>
-            <li><a href="../html/index.html">Login</a></li>
+            <li><a href="../html/index.html">Home</a></li>
             <li><a href="../html/agendamento.html">Criar Agendamento</a></li>
             <li><a href="../html/listagem.html">Listagem de Agendamentos</a></li>
             <li><a href="../html/Despesas.html">Criar Despesa</a></li>
