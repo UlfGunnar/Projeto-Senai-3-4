@@ -664,7 +664,7 @@ main {
 }
 
 .data-table .num {
-	text-align: right;
+	text-align: left;
 	white-space: nowrap;
 }
 
