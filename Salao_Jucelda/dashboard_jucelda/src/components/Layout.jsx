@@ -1,19 +1,21 @@
-// Cabeçalho + menu lateral no mesmo padrão do Sistema de Gestão do Salão.
-// ATENÇÃO: ajuste os href abaixo para os caminhos reais das suas páginas PHP.
 const MENU = [
-  { rotulo: "Dashboard", href: "/dashboard_jucelda/", atual: true },
+  { rotulo: "Login", href: "/FrontEnd/html/index.html" },
+  { rotulo: "Home", href: "/FrontEnd/html/home.html" },
   { rotulo: "Cadastro", href: "/FrontEnd/html/cadastro.html" },
-  { rotulo: "Agendamento", href: "/FrontEnd/html/agendamento.html" },
-  { rotulo: "Listagem de agendamentos", href: "/FrontEnd/html/listagem.html" },
-  { rotulo: "Criar despesa", href: "/FrontEnd/html/Despesas.html" },
-  { rotulo: "Listagem de despesas", href: "/FrontEnd/php/listagem_despesas.php" },
+  { rotulo: "Criar Agendamento", href: "/FrontEnd/html/agendamento.html" },
+  { rotulo: "Listagem de Agendamentos", href: "/FrontEnd/html/listagem.html" },
+  { rotulo: "Criar Despesa", href: "/FrontEnd/html/Despesas.html" },
+  { rotulo: "Listagem de Despesas", href: "/FrontEnd/php/listagem_despesas.php" },
+  { rotulo: "Criar Serviço", href: "/FrontEnd/html/criar_servico.html" },
+  { rotulo: "Listagem de Serviços", href: "/FrontEnd/php/listar_servico.php" },
+  { rotulo: "Dashboard", href: "/dashboard_jucelda/", atual: true },
 ];
 
 export default function Layout({ children }) {
   return (
     <>
       <header className="sticky top-0 z-10 flex min-h-[72px] flex-col items-stretch bg-primaria px-3.5 py-2 text-white menu:min-h-[82px] menu:flex-row menu:items-center menu:px-6 menu:py-2.5">
-        <a href="/" className="inline-flex items-center gap-3.5 text-inherit no-underline">
+        <a href="/FrontEnd/html/index.html" className="inline-flex items-center gap-3.5 text-inherit no-underline">
           <h1 className="m-0 text-[17px] font-semibold menu:text-[21px]">
             Sistema de Gestão do Salão
           </h1>
