@@ -1,6 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
+require_once '../../API/conexao.php';
 
 function excluirServicoDAO(PDO $pdo, int $id): bool
 {

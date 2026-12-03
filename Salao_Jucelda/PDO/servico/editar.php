@@ -1,6 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
+require_once '../../API/conexao.php';
 
 function editarServicosDAO(PDO $pdo, int $id, string $nome, string $tempo, float $valor): bool
 {
