@@ -35,7 +35,13 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Listagem de serviços | Sistema de Gestão do Salão</title>
-    <link rel="stylesheet" href="../html/style.css">
+    <link rel="stylesheet" href="../html/style.css?v=2">
+    <style>
+        .data-table th,
+        .data-table td {
+            text-align: left !important;
+        }
+</style>
 </head>
 <body>
     <header class="site-header">
