@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../../API/conexao.php';
-require __DIR__ . '/../../PDO/servico/listar_servicos.php';
+require __DIR__ . '/../../PDO/servico/listar.php';
 
 function e(?string $valor): string
 {
