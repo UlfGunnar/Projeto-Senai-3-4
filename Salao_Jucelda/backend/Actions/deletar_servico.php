@@ -25,7 +25,7 @@
         }
     }
 
-    $url = '../FrontEnd/php/listar_servico.php?acao=excluir&sucesso=' . ($sucesso ? '1' : '0');
+    $url = '../../FrontEnd/php/listar_servico.php?acao=excluir&sucesso=' . ($sucesso ? '1' : '0');
     if ($motivo !== "") {
         $url .= '&motivo=' . $motivo;
     }

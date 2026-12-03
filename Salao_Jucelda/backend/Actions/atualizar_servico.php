@@ -1,8 +1,7 @@
 <?php
+    require_once __DIR__ . "/../../API/conexao.php";
     require __DIR__ . "/../Functions/Tratamento_erros/tratamento_servico.php";
-    require __DIR__ . "/../classes.php";
     require __DIR__ . "/../../PDO/servico/editar.php";
-    require __DIR__ . "/../../API/conexao.php";
 
     $pk_servico     = $_POST['pk_servico']     ?? "";
     $nome_servico   = $_POST['nome_servico']   ?? "";
@@ -18,22 +17,14 @@
 
     if ($servico_valido) {
         try {
-            $pdo->beginTransaction();
-
-            $servico = new servico();
-            $servico->pk_servico     = (int) $pk_servico;
-            $servico->nome_servico   = trim($nome_servico);
-            $servico->tempo_estimado = trim($tempo_estimado);
-            $servico->valor          = (float) str_replace(',', '.', $valor);
-
-            editarServicosDAO($pdo, $servico);
-
-            $pdo->commit();
-            $sucesso = true;
+            $sucesso = editarServicosDAO(
+                $pdo,
+                (int) $pk_servico,
+                trim($nome_servico),
+                trim($tempo_estimado),
+                (float) str_replace(',', '.', $valor)
+            );
         } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
             file_put_contents(
                 __DIR__ . '/debug_servico.log',
                 date('c') . " | EXCECAO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine() . PHP_EOL,
