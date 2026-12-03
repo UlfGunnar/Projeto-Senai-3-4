@@ -38,6 +38,32 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
     exit;
 }
 
+function existeConflitoHorario(
+    PDO $pdo,
+    string $dataSql,
+    string $horaSql,
+    ?int $ignorarPk = null
+): bool {
+    $sql = "SELECT pk_agendamento
+            FROM agendamento
+            WHERE data_marcada = ?
+              AND hora_marcada = ?
+              AND status <> 'Cancelado'";
+    $params = [$dataSql, $horaSql];
+
+    if ($ignorarPk !== null) {
+        $sql .= " AND pk_agendamento <> ?";
+        $params[] = $ignorarPk;
+    }
+
+    $sql .= " LIMIT 1 FOR UPDATE";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+
+    return (bool) $stmt->fetchColumn();
+}
+
 $input = $_POST;
 if (empty($input) && str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
     $jsonBody = json_decode(file_get_contents('php://input'), true);
@@ -113,9 +139,39 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
     }
 
     try {
+        $pdo->beginTransaction();
+
+        if ($status !== 'Cancelado') {
+            $stmtAtual = $pdo->prepare(
+                "SELECT data_marcada, hora_marcada
+                 FROM agendamento
+                 WHERE pk_agendamento = ?
+                 LIMIT 1 FOR UPDATE"
+            );
+            $stmtAtual->execute([(int) $pk]);
+            $atual = $stmtAtual->fetch(PDO::FETCH_ASSOC);
+
+            if (!$atual) {
+                $pdo->rollBack();
+                responder(false, ['erro' => 'Agendamento não encontrado.'], 404);
+            }
+
+            if (existeConflitoHorario($pdo, $atual['data_marcada'], $atual['hora_marcada'], (int) $pk)) {
+                $pdo->rollBack();
+                responder(false, [
+                    'erro' => 'Não foi possível alterar o status: já existe outro agendamento ativo nesta data e horário.',
+                ], 409);
+            }
+        }
+
         $atualizado = atualizarStatusSeguro($pdo, (int) $pk, $status);
+        $pdo->commit();
+
         responder($atualizado, ['mensagem' => 'Status atualizado.'], $atualizado ? 200 : 404);
     } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         file_put_contents(
             __DIR__ . '/debug_agendamento.log',
             date('c') . " | EXCECAO STATUS: " . $e->getMessage() . PHP_EOL,
@@ -199,18 +255,34 @@ try {
     $fkServico = (int) $nome_servico;
     $fkFuncionario = (int) $nome_funcionario;
 
+    $dataObj = new DateTime($data_marcada);
+    $horaObj = new DateTime($hora_marcada);
+    $dataSql = $dataObj->format('Y-m-d');
+    $horaSql = $horaObj->format('H:i:s');
+    $statusFinal = $status !== '' ? $status : 'Agendado';
+
+    if ($statusFinal !== 'Cancelado') {
+        $ignorarPk = $ehUpdate ? (int) $pk_agendamento : null;
+        if (existeConflitoHorario($pdo, $dataSql, $horaSql, $ignorarPk)) {
+            $pdo->rollBack();
+            responder(false, [
+                'erro' => 'Já existe um agendamento marcado para esta data e horário.',
+            ], 409);
+        }
+    }
+
     validarReferenciasBanco($pdo, $fkServico, $fkFuncionario);
     $idCliente = buscarOuCriarCliente($pdo, $nome_cliente);
 
     $agendamento = new agendamento();
     $agendamento->pk_agendamento = $ehUpdate ? (int) $pk_agendamento : null;
-    $agendamento->data_marcada   = new DateTime($data_marcada);
-    $agendamento->hora_marcada   = new DateTime($hora_marcada);
+    $agendamento->data_marcada   = $dataObj;
+    $agendamento->hora_marcada   = $horaObj;
     $agendamento->fk_cliente     = $idCliente;
     $agendamento->fk_servico     = $fkServico;
     $agendamento->fk_funcionario = $fkFuncionario;
     $agendamento->pagamento      = normalizar_pagamento($pagamento_raw);
-    $agendamento->status         = $status !== '' ? $status : 'Agendado';
+    $agendamento->status         = $statusFinal;
     $agendamento->observacao     = $observacao !== '' ? $observacao : null;
 
     if ($ehUpdate) {
@@ -230,6 +302,25 @@ try {
         'id'       => $idSalvo,
         'mensagem' => $ehUpdate ? 'Agendamento atualizado com sucesso.' : 'Agendamento criado com sucesso.',
     ], $ehUpdate ? 200 : 201);
+} catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+
+    if ((string) $e->getCode() === '23000' && str_contains($e->getMessage(), '1062')) {
+        responder(false, [
+            'erro' => 'Já existe um agendamento marcado para esta data e horário.',
+        ], 409);
+    }
+
+    $mensagem = "EXCECAO PDO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine();
+    file_put_contents(
+        __DIR__ . '/debug_agendamento.log',
+        date('c') . " | " . $mensagem . PHP_EOL,
+        FILE_APPEND
+    );
+
+    responder(false, ['erro' => $e->getMessage()], 500);
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
