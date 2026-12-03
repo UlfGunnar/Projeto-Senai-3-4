@@ -1,8 +1,8 @@
 <?php
-    require __DIR__ . "/Functions/Tratamento_erros/tratamento_servico.php";
-    require __DIR__ . "/classes.php";
-    require __DIR__ . "/../PDO/servico/salvar.php";
-    require __DIR__ . "/../API/conexao.php";
+    require __DIR__ . "/../Functions/Tratamento_erros/tratamento_servico.php";
+    require __DIR__ . "/../classes.php";
+    require __DIR__ . "/../../PDO/servico/salvar.php";
+    require __DIR__ . "/../../API/conexao.php";
 
     $nome_servico   = $_POST['nome_servico']   ?? "";
     $tempo_estimado = $_POST['tempo_estimado'] ?? "";
@@ -53,5 +53,5 @@
         }
     }
 
-    header('Location: ../FrontEnd/html/criar_servico.html?sucesso=' . ($sucesso ? '1' : '0'));
+    header('Location: ../../FrontEnd/html/criar_servico.html?sucesso=' . ($sucesso ? '1' : '0'));
     exit;
