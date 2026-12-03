@@ -14,7 +14,7 @@ body {
 	z-index: 1;
 	display: flex;
 	align-items: center;
-	min-height: 82px;
+	min-height: 110px;
 	padding: 10px 24px;
 	background: #2f7047;
 	color: #fff;
@@ -30,8 +30,8 @@ body {
 
 .brand img {
 	display: block;
-	width: 58px;
-	height: 58px;
+	width: 112px;
+	height: 90px;
 	object-fit: contain;
 }
 
@@ -43,7 +43,7 @@ body {
 
 .sidebar {
 	position: fixed;
-	top: 82px;
+	top: 110px;
 	bottom: 0;
 	left: 0;
 	width: 235px;
@@ -440,8 +440,8 @@ main {
 	}
 
 	.brand img {
-		width: 48px;
-		height: 48px;
+		width: 84px;
+		height: 68px;
 	}
 
 	.brand h1 {
