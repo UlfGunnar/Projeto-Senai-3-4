@@ -60,7 +60,9 @@ try {
     <main class="appointment-list data-list">
         <h2>Listagem de serviços</h2>
         <div class="table-wrapper">
-            <table class="data-table">
+            <input type="search" id="busca" class="campo-busca" placeholder="Pesquisar..." autocomplete="off">
+
+            <table class="data-table" id="tabela-listagem">
                 <thead>
                     <tr>
                         <th scope="col">Serviço</th>
@@ -84,7 +86,7 @@ try {
                                 <td><?= e($s['nome_servico'] ?? '—') ?></td>
                                 <td class="num"><?= e(formatarTempo($s['tempo_estimado'] ?? null)) ?></td>
                                 <td class="num"><?= e(formatarMoeda($s['valor'] ?? null)) ?></td>
-                                <td>
+                                <td class="acoes">
                                     <div class="table-actions">
                                         <button
                                             type="button"
@@ -114,7 +116,6 @@ try {
         </div>
     </main>
 
-    <!-- Modal de edição de serviço -->
     <dialog id="modal-editar-servico" class="modal-editar" aria-labelledby="titulo-editar">
         <h3 id="titulo-editar">Editar Serviço</h3>
         <form id="form-editar-servico" action="../../backend/Actions/atualizar_servico.php" method="post">
@@ -142,6 +143,7 @@ try {
         </form>
     </dialog>
 
+    <script src="../js/filtro_tabela.js"></script>
     <script src="../js/popup_servico.js"></script>
     <script>
         const modalEditar = document.getElementById('modal-editar-servico');

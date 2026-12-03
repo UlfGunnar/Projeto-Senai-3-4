@@ -74,7 +74,9 @@ try {
     <main class="appointment-list data-list">
         <h2>Listagem de despesas</h2>
         <div class="table-wrapper">
-            <table class="data-table">
+        <input type="search" id="busca" class="campo-busca" placeholder="Pesquisar..." autocomplete="off">
+
+            <table class="data-table" id="tabela-listagem">
                 <thead>
                     <tr>
                         <th scope="col">Tipo</th>
@@ -118,7 +120,7 @@ try {
                                 <td><?= formatarData($d['data_criacao'] ?? null) ?></td>
                                 <td><?= formatarData($d['data_pagamento'] ?? null) ?></td>
                                 <td><span class="status-badge <?= $pago ? 'pago' : 'pendente' ?>"><?= $pago ? 'Sim' : 'Não' ?></span></td>
-                                <td>
+                                <td class="acoes">
                                     <div class="table-actions">
                                         <button
                                             type="button"
@@ -206,6 +208,7 @@ try {
         </form>
     </dialog>
 
+    <script src="../js/filtro_tabela.js"></script>
     <script src="../js/popup_despesa.js"></script>
     <script>
         const modalEditar = document.getElementById('modal-editar-despesa');
