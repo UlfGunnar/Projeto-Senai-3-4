@@ -10,7 +10,7 @@
 
     if (tratamento_pk_servico($pk_servico)) {
         try {
-            deletarServicoDAO($pdo, (int) $pk_servico);
+            excluirServicoDAO($pdo, (int) $pk_servico);
             $sucesso = true;
         } catch (PDOException $e) {
             // 1451 = existe agendamento usando este serviço (chave estrangeira)

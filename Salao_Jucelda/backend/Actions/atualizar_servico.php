@@ -26,7 +26,7 @@
             $servico->tempo_estimado = trim($tempo_estimado);
             $servico->valor          = (float) str_replace(',', '.', $valor);
 
-            atualizarServicoDAO($pdo, $servico);
+            editarServicosDAO($pdo, $servico);
 
             $pdo->commit();
             $sucesso = true;
