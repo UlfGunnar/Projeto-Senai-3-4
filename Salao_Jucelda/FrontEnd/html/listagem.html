@@ -5,6 +5,23 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Agendamentos | Sistema de Gestão do Salão</title>
 	<link rel="stylesheet" href="style.css">
+	<style>
+		/* Estilos só da barra de filtros (pode ser movido para o style.css) */
+		.appointment-card[hidden] {
+			display: none;
+		}
+
+		.filtros-listagem {
+			display: flex;
+			gap: 0.75rem;
+			flex-wrap: wrap;
+			margin: 1rem 0;
+		}
+
+		.filtros-listagem input[type="search"] {
+			flex: 1 1 260px;
+		}
+	</style>
 </head>
 <body>
 	<header class="site-header">
@@ -29,6 +46,14 @@
 	<main class="appointment-list">
 		<h2>Listagem de agendamentos</h2>
 		<p class="appointment-note" id="status-listagem">Carregando agendamentos...</p>
+
+		<div class="filtros-listagem">
+			<input type="search" id="busca" placeholder="Pesquisar por cliente, serviço, funcionário, data..." autocomplete="off">
+			<select id="filtro-status" aria-label="Filtrar por status">
+				<option value="">Todos os status</option>
+			</select>
+		</div>
+
 		<section class="appointment-cards" id="lista-agendamentos" aria-label="Agendamentos"></section>
 	</main>
 
@@ -44,9 +69,61 @@
 			{ valor: 'Faltou', rotulo: 'Faltou' }
 		];
 
+		// Cards já criados, usados pela pesquisa
+		let cartoes = [];
+		let totalAgendamentos = 0;
+
 		function formatarRotuloStatus(valor) {
 			const encontrado = STATUS_OPCOES.find((op) => op.valor === valor);
 			return encontrado ? encontrado.rotulo : (valor || '-');
+		}
+		
+		// Remove acentos e deixa minúsculo: "Concluído" casa com "concluido"
+		function normalizar(txt) {
+			return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		}
+
+		function filtrarAgendamentos() {
+			const termos = normalizar(document.getElementById('busca').value)
+				.trim().split(/\s+/).filter(Boolean);
+			const status = document.getElementById('filtro-status').value;
+			const statusTexto = document.getElementById('status-listagem');
+			let visiveis = 0;
+
+			cartoes.forEach(({ el, texto, select }) => {
+				// Todas as palavras digitadas precisam aparecer no card
+				const bateTexto = termos.every((t) => texto.includes(t));
+				// Lê o status atual do select, então continua certo depois de "Salvar status"
+				const bateStatus = !status || select.dataset.statusAtual === status;
+				const mostra = bateTexto && bateStatus;
+
+				el.hidden = !mostra;
+				if (mostra) visiveis++;
+			});
+
+			if (totalAgendamentos === 0) return;
+
+			if (visiveis === 0) {
+				statusTexto.textContent = 'Nenhum agendamento corresponde à pesquisa.';
+			} else if (visiveis === totalAgendamentos) {
+				statusTexto.textContent = `${totalAgendamentos} agendamento(s) encontrado(s).`;
+			} else {
+				statusTexto.textContent = `Exibindo ${visiveis} de ${totalAgendamentos} agendamento(s).`;
+			}
+		}
+
+		function iniciarFiltros() {
+			const selectStatus = document.getElementById('filtro-status');
+
+			STATUS_OPCOES.forEach((op) => {
+				const option = document.createElement('option');
+				option.value = op.valor;
+				option.textContent = op.rotulo;
+				selectStatus.appendChild(option);
+			});
+
+			document.getElementById('busca').addEventListener('input', filtrarAgendamentos);
+			selectStatus.addEventListener('change', filtrarAgendamentos);
 		}
 
 		async function atualizarStatus(pkAgendamento, novoStatus, elementos) {
@@ -84,6 +161,9 @@
 				select.dataset.statusAtual = novoStatus;
 				textoStatus.textContent = formatarRotuloStatus(novoStatus);
 				feedback.textContent = dados.mensagem || 'Status atualizado com sucesso!';
+
+				// Reaplica os filtros: se estiver filtrando por status, o card pode sair da lista
+				filtrarAgendamentos();
 			} catch (erro) {
 				select.value = select.dataset.statusAtual;
 				feedback.textContent = 'Erro: ' + erro.message;
@@ -122,6 +202,8 @@
 
 				statusTexto.textContent = `${lista.length} agendamento(s) encontrado(s).`;
 				container.innerHTML = '';
+				cartoes = [];
+				totalAgendamentos = lista.length;
 
 				lista.forEach((ag) => {
 					const idPopover = `detalhes-${ag.pk_agendamento}`;
@@ -191,14 +273,32 @@
 						});
 					});
 
+					// Registra o card para a pesquisa (o status tem filtro próprio)
+					cartoes.push({
+						el: card,
+						select,
+						texto: normalizar([
+							ag.nome_cliente,
+							ag.nome_servico,
+							ag.nome_funcionario,
+							ag.data_formatada,
+							ag.hora_formatada,
+							ag.pagamento
+						].join(' '))
+					});
+
 					container.appendChild(card);
 				});
+
+				// Se o usuário já digitou algo enquanto a lista carregava
+				filtrarAgendamentos();
 			} catch (erro) {
 				statusTexto.textContent = 'Erro ao conectar com o servidor.';
 				console.error('Erro ao listar agendamentos:', erro);
 			}
 		}
 
+		iniciarFiltros();
 		carregarAgendamentos();
 	</script>
 </body>

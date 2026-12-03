@@ -627,16 +627,11 @@ main {
 	max-width: 1200px;
 }
 
-.table-wrapper {
-	overflow-x: auto;
-	border: 1px solid #d8e0d9;
-	border-radius: 5px;
-	background: #fff;
-}
-
 .data-table {
 	width: 100%;
+	border: 1px solid #d8e0d9;
 	border-collapse: collapse;
+	background: #fff;
 	font-size: 14px;
 }
 
@@ -850,6 +845,79 @@ main {
 	font-size: 16px;
 }
 
+/* Barra de pesquisa e filtros (agendamentos, despesas e serviços).
+   Vale para qualquer input type="search" da página: não precisa de classe nem de div extra. */
+input[type="search"] {
+	display: block;
+	width: 100%;
+	max-width: 480px;
+	min-height: 40px;
+	margin: 0 0 16px;
+	padding: 8px 10px 8px 36px;
+	border: 1px solid #b9c7bc;
+	border-radius: 3px;
+	background-color: #fff;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2359665c' stroke-width='2.5' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><line x1='16.5' y1='16.5' x2='21' y2='21'/></svg>");
+	background-repeat: no-repeat;
+	background-position: 11px center;
+	background-size: 16px 16px;
+	color: #26332b;
+	font: inherit;
+}
+
+input[type="search"]::placeholder {
+	color: #7a877d;
+}
+
+input[type="search"]:focus {
+	border-color: #2f7047;
+	outline: 2px solid #d3e2d5;
+}
+
+/* Linha de filtros da tela de agendamentos (campo + select lado a lado) */
+.filtros-listagem {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 16px;
+}
+
+.filtros-listagem input[type="search"] {
+	flex: 1 1 280px;
+	margin: 0;
+}
+
+.filtros-listagem select {
+	flex: 0 0 auto;
+	min-height: 40px;
+	padding: 8px 10px;
+	border: 1px solid #b9c7bc;
+	border-radius: 3px;
+	background-color: #fff;
+	color: #26332b;
+	font: inherit;
+	cursor: pointer;
+}
+
+.filtros-listagem select:focus {
+	border-color: #2f7047;
+	outline: 2px solid #d3e2d5;
+}
+
+/* Linha "Nenhum resultado encontrado" criada pelo filtro das tabelas */
+.data-table td[colspan] {
+	padding: 22px 12px;
+	color: #59665c;
+	text-align: center;
+}
+
+/* Garante que o atributo hidden esconda os cards e as linhas filtrados */
+.appointment-card[hidden],
+tr[hidden] {
+	display: none;
+}
+
 @media (max-width: 700px) {
 	.boas-vindas {
 		width: 100%;
@@ -858,6 +926,8 @@ main {
 	}
 
 	.data-table {
+		display: block;
+		overflow-x: auto;
 		font-size: 13px;
 	}
 
@@ -869,5 +939,15 @@ main {
 	.popup-despesa,
 	.modal-editar {
 		padding: 16px;
+	}
+
+	input[type="search"],
+	.filtros-listagem select {
+		max-width: none;
+	}
+
+	.filtros-listagem input[type="search"],
+	.filtros-listagem select {
+		flex: 1 1 100%;
 	}
 }
