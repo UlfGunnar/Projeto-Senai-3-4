@@ -42,5 +42,5 @@
         }
     }
 
-    header('Location: ../FrontEnd/php/listar_servico.php?acao=atualizar&sucesso=' . ($sucesso ? '1' : '0'));
+    header('Location: ../../FrontEnd/php/listar_servico.php?acao=atualizar&sucesso=' . ($sucesso ? '1' : '0'));
     exit;
