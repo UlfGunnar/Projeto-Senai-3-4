@@ -1,8 +1,5 @@
 <?php
 
-ini_set('display_errors', '1');
-error_reporting(E_ALL);
-
 date_default_timezone_set('America/Sao_Paulo');
 
 require_once __DIR__ . "/Functions/Tratamento_erros/validacoes.php";
@@ -37,22 +34,34 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
         $query .= '&erro=' . urlencode((string) $dados['erro']);
     }
 
-    header('Location: ../FrontEnd/html/agendamento.html?' . $query);
+    $destino = '../FrontEnd/html/agendamento.html';
+    if (!empty($_SERVER['HTTP_REFERER'])) {
+        $partes = parse_url($_SERVER['HTTP_REFERER']);
+        if (
+            !empty($partes['path'])
+            && str_starts_with($partes['path'], '/')
+            && !str_starts_with($partes['path'], '//')
+        ) {
+            $destino = $partes['path'];
+        }
+    }
+
+    header('Location: ' . $destino . '?' . $query);
     exit;
 }
 
 function existeConflitoHorario(
     PDO $pdo,
     string $dataSql,
-    string $horaSql,
+    string $horaCurta,
     ?int $ignorarPk = null
 ): bool {
     $sql = "SELECT pk_agendamento
             FROM agendamento
-            WHERE data_marcada = ?
-              AND hora_marcada = ?
-              AND status <> 'Cancelado'";
-    $params = [$dataSql, $horaSql];
+            WHERE DATE(data_marcada) = ?
+              AND TIME_FORMAT(hora_marcada, '%H:%i') = ?
+              AND (status IS NULL OR status <> 'Cancelado')";
+    $params = [$dataSql, $horaCurta];
 
     if ($ignorarPk !== null) {
         $sql .= " AND pk_agendamento <> ?";
@@ -159,7 +168,10 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
                 responder(false, ['erro' => 'Agendamento não encontrado.'], 404);
             }
 
-            if (existeConflitoHorario($pdo, $atual['data_marcada'], $atual['hora_marcada'], (int) $pk)) {
+            $dataAtual = substr((string) $atual['data_marcada'], 0, 10);
+            $horaAtual = substr((string) $atual['hora_marcada'], 0, 5);
+
+            if (existeConflitoHorario($pdo, $dataAtual, $horaAtual, (int) $pk)) {
                 $pdo->rollBack();
                 responder(false, [
                     'erro' => 'Não foi possível alterar o status: já existe outro agendamento ativo nesta data e horário.',
@@ -261,12 +273,24 @@ try {
     $dataObj = new DateTime($data_marcada);
     $horaObj = new DateTime($hora_marcada);
     $dataSql = $dataObj->format('Y-m-d');
-    $horaSql = $horaObj->format('H:i:s');
+    $horaCurta = $horaObj->format('H:i');
     $statusFinal = $status !== '' ? $status : 'Agendado';
 
     if ($statusFinal !== 'Cancelado') {
         $ignorarPk = $ehUpdate ? (int) $pk_agendamento : null;
-        if (existeConflitoHorario($pdo, $dataSql, $horaSql, $ignorarPk)) {
+        $conflito = existeConflitoHorario($pdo, $dataSql, $horaCurta, $ignorarPk);
+
+        file_put_contents(
+            __DIR__ . '/debug_agendamento.log',
+            date('c') . " | CONFLITO_CHECK: " . json_encode([
+                'data'     => $dataSql,
+                'hora'     => $horaCurta,
+                'conflito' => $conflito,
+            ]) . PHP_EOL,
+            FILE_APPEND
+        );
+
+        if ($conflito) {
             $pdo->rollBack();
             responder(false, [
                 'erro' => 'Já existe um agendamento marcado para esta data e horário.',
