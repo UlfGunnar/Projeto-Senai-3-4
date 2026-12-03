@@ -1,7 +1,7 @@
 <?php
-    require __DIR__ . "/Functions/Tratamento_erros/tratamento_servico.php";
-    require __DIR__ . "/../PDO/servico/deletar.php";
-    require __DIR__ . "/../API/conexao.php";
+    require __DIR__ . "/../Functions/Tratamento_erros/tratamento_servico.php";
+    require __DIR__ . "/../../PDO/servico/deletar.php";
+    require __DIR__ . "/../../API/conexao.php";
 
     $pk_servico = $_POST['pk_servico'] ?? "";
 
