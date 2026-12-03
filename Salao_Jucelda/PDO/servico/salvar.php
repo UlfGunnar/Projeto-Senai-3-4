@@ -1,7 +1,8 @@
 <?php
 
-require_once '../../API/conexao.php';
-function salvarServicoDAO(PDO $pdo, array $dados): bool
+require_once __DIR__ . '/../../API/conexao.php';
+
+function salvarServicoDAO(PDO $pdo, servico $servico): int|false
 {
     $sql = "INSERT INTO servico (
                 nome_servico,
@@ -13,12 +14,12 @@ function salvarServicoDAO(PDO $pdo, array $dados): bool
     $stmt = $pdo->prepare($sql);
 
     if ($stmt->execute([
-        $dados['nome_servico'],
-        $dados['tempo'],
-        $dados['valor_servico']
+        $servico->nome_servico,
+        $servico->tempo_estimado,
+        $servico->valor
     ])) {
         return (int) $pdo->lastInsertId();
-    };
+    }
+
     return false;
 }
-?>
