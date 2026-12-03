@@ -1,6 +1,6 @@
 <?php
 
-require_once '../API/conexao.php';
+require_once '../../API/conexao.php';
 function salvarServicoDAO(PDO $pdo, array $dados): bool
 {
     $sql = "INSERT INTO servico (
