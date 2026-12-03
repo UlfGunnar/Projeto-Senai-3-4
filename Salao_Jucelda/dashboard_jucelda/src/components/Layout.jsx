@@ -1,6 +1,5 @@
 const MENU = [
   { rotulo: "Login", href: "/FrontEnd/html/index.html" },
-  { rotulo: "Home", href: "/FrontEnd/html/home.html" },
   { rotulo: "Cadastro", href: "/FrontEnd/html/cadastro.html" },
   { rotulo: "Criar Agendamento", href: "/FrontEnd/html/agendamento.html" },
   { rotulo: "Listagem de Agendamentos", href: "/FrontEnd/html/listagem.html" },

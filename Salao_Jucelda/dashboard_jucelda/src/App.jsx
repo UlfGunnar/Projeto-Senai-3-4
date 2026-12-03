@@ -10,14 +10,13 @@ import Card from "./components/Card";
 import { useApi } from "./useAPI";
 import { useState } from "react";
 
-const ANOS = [2023, 2024, 2025, 2026];
-
 export default function App() {
   const [ano, setAno] = useState("");
 
   const query = ano ? `ano=${ano}` : "";
 
   const { dados: kpis, erro, carregando } = useApi("KPI.php", query);
+  const { dados: anos } = useApi("Anos.php"); 
 
   return (
     <Layout>
@@ -32,8 +31,8 @@ export default function App() {
             onChange={(e) => setAno(e.target.value)}
             className="min-h-10 rounded-controle border border-borda-forte bg-white px-2.5 py-2 text-texto focus:border-primaria focus:outline-2 focus:outline-menu-ativo"
           >
-            <option value="">Todos</option>
-            {ANOS.map((a) => (
+          <option value="">Todos</option>
+            {(anos ?? []).map((a) => (
               <option key={a} value={a}>{a}</option>
             ))}
           </select>
