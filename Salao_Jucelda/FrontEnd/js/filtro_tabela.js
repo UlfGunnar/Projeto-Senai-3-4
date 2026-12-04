@@ -30,17 +30,17 @@ document.addEventListener('DOMContentLoaded', () => { //só executa após do HTM
 	vazio.hidden = true;
 	corpo.appendChild(vazio);
 
-	const filtrar = () => {
+	const filtrar = () => { //função rodada a cada atualização do input
 		const termos = normalizar(campo.value).trim().split(/\s+/).filter(Boolean);
 		let visiveis = 0;
 
 		linhas.forEach((linha, i) => {
 			const mostra = termos.every((t) => indices[i].includes(t));
-			linha.hidden = !mostra;
+			linha.hidden = !mostra; //se não achar a linha ele fica escondido
 			if (mostra) visiveis++;
 		});
 
-		vazio.hidden = visiveis > 0 || linhas.length === 0;
+		vazio.hidden = visiveis > 0 || linhas.length === 0; //se tiver 0 linhas no contador, ele fica visivel e mostra a mensgem
 	};
 
 	campo.addEventListener('input', filtrar);
