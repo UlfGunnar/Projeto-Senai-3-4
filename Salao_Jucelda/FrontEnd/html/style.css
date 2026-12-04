@@ -969,7 +969,9 @@ tr[hidden] {
 			flex-wrap: wrap;
 			margin: 1rem 0;
 		}
-
+.appointment-card[hidden] {
+	display: none;
+}
 		.filtros-listagem input[type="search"] {
 			flex: 1 1 260px;
 		}
