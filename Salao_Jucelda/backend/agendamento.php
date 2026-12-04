@@ -34,15 +34,15 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
         $query .= '&erro=' . urlencode((string) $dados['erro']);
     }
 
-    $destino = '../FrontEnd/html/agendamento.html';
+    $destino = '../FrontEnd/php/agendamento.php';
     if (!empty($_SERVER['HTTP_REFERER'])) {
-        $partes = parse_url($_SERVER['HTTP_REFERER']);
+        $caminho = parse_url($_SERVER['HTTP_REFERER'], PHP_URL_PATH) ?? '';
         if (
-            !empty($partes['path'])
-            && str_starts_with($partes['path'], '/')
-            && !str_starts_with($partes['path'], '//')
+            str_starts_with($caminho, '/')
+            && !str_starts_with($caminho, '//')
+            && preg_match('/\.(html|php)$/i', $caminho)
         ) {
-            $destino = $partes['path'];
+            $destino = $caminho;
         }
     }
 
@@ -53,15 +53,17 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
 function existeConflitoHorario(
     PDO $pdo,
     string $dataSql,
-    string $horaCurta,
+    int $hora,
+    int $minuto,
     ?int $ignorarPk = null
 ): bool {
     $sql = "SELECT pk_agendamento
             FROM agendamento
             WHERE DATE(data_marcada) = ?
-              AND TIME_FORMAT(hora_marcada, '%H:%i') = ?
+              AND HOUR(hora_marcada) = ?
+              AND MINUTE(hora_marcada) = ?
               AND (status IS NULL OR status <> 'Cancelado')";
-    $params = [$dataSql, $horaCurta];
+    $params = [$dataSql, $hora, $minuto];
 
     if ($ignorarPk !== null) {
         $sql .= " AND pk_agendamento <> ?";
@@ -169,12 +171,14 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
             }
 
             $dataAtual = substr((string) $atual['data_marcada'], 0, 10);
-            $horaAtual = substr((string) $atual['hora_marcada'], 0, 5);
+            $horaAtualObj = new DateTime((string) $atual['hora_marcada']);
+            $horaInt = (int) $horaAtualObj->format('H');
+            $minutoInt = (int) $horaAtualObj->format('i');
 
-            if (existeConflitoHorario($pdo, $dataAtual, $horaAtual, (int) $pk)) {
+            if (existeConflitoHorario($pdo, $dataAtual, $horaInt, $minutoInt, (int) $pk)) {
                 $pdo->rollBack();
                 responder(false, [
-                    'erro' => 'Não foi possível alterar o status: já existe outro agendamento ativo nesta data e horário.',
+                    'erro' => 'Já existe outro agendamento ativo nesta data e horário.',
                 ], 409);
             }
         }
@@ -273,18 +277,19 @@ try {
     $dataObj = new DateTime($data_marcada);
     $horaObj = new DateTime($hora_marcada);
     $dataSql = $dataObj->format('Y-m-d');
-    $horaCurta = $horaObj->format('H:i');
+    $horaInt = (int) $horaObj->format('H');
+    $minutoInt = (int) $horaObj->format('i');
     $statusFinal = $status !== '' ? $status : 'Agendado';
 
     if ($statusFinal !== 'Cancelado') {
         $ignorarPk = $ehUpdate ? (int) $pk_agendamento : null;
-        $conflito = existeConflitoHorario($pdo, $dataSql, $horaCurta, $ignorarPk);
+        $conflito = existeConflitoHorario($pdo, $dataSql, $horaInt, $minutoInt, $ignorarPk);
 
         file_put_contents(
             __DIR__ . '/debug_agendamento.log',
             date('c') . " | CONFLITO_CHECK: " . json_encode([
                 'data'     => $dataSql,
-                'hora'     => $horaCurta,
+                'hora'     => sprintf('%02d:%02d', $horaInt, $minutoInt),
                 'conflito' => $conflito,
             ]) . PHP_EOL,
             FILE_APPEND
@@ -347,7 +352,7 @@ try {
         FILE_APPEND
     );
 
-    responder(false, ['erro' => $e->getMessage()], 500);
+    responder(false, ['erro' => 'Erro ao salvar o agendamento no banco de dados.'], 500);
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
@@ -360,5 +365,5 @@ try {
         FILE_APPEND
     );
 
-    responder(false, ['erro' => $e->getMessage()], 500);
+    responder(false, ['erro' => 'Erro inesperado ao processar o agendamento.'], 500);
 }
