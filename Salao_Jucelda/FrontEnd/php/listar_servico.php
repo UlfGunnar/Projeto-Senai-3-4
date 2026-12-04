@@ -149,7 +149,7 @@ try {
         </form>
     </dialog>
 
-    <script src="../js/filtro_tabela.js"></script>
+    <script src="../js/filtro_tabela.js?v=<?= filemtime(__DIR__ . '/../js/filtro_tabela.js') ?>"></script>
     <script src="../js/popup_servico.js"></script>
     <script>
         const modalEditar = document.getElementById('modal-editar-servico');
