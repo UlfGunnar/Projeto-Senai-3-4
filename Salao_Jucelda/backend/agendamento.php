@@ -53,16 +53,13 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
 function existeConflitoHorario(
     PDO $pdo,
     string $dataSql,
-    string $horaCurta,
+    int $hora,
+    int $minuto,
     ?int $ignorarPk = null
 ): bool {
-    $partesHora = explode(':', $horaCurta);
-    $hora = (int) ($partesHora[0] ?? 0);
-    $minuto = (int) ($partesHora[1] ?? 0);
-
     $sql = "SELECT pk_agendamento
             FROM agendamento
-            WHERE DATE(data_marcada) = ?
+            WHERE DATE(data_marcada) = CAST(? AS DATE)
               AND HOUR(hora_marcada) = ?
               AND MINUTE(hora_marcada) = ?
               AND (status IS NULL OR status <> 'Cancelado')";
