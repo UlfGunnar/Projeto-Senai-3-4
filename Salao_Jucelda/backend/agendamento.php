@@ -30,52 +30,56 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
     }
 
     $query = 'sucesso=' . ($sucesso ? '1' : '0');
-    if (!$sucesso && !empty($dados['erro'])) {
-        $query .= '&erro=' . urlencode((string) $dados['erro']);
-    }
-
-    $destino = '../FrontEnd/php/agendamento.php';
-    if (!empty($_SERVER['HTTP_REFERER'])) {
-        $caminho = parse_url($_SERVER['HTTP_REFERER'], PHP_URL_PATH) ?? '';
-        if (
-            str_starts_with($caminho, '/')
-            && !str_starts_with($caminho, '//')
-            && preg_match('/\.(html|php)$/i', $caminho)
-        ) {
-            $destino = $caminho;
+    if (!$sucesso && !empty($dados['codigo'])) {
+        $codigoLimpo = preg_replace('/[^a-z0-9_]/', '', strtolower((string) $dados['codigo']));
+        if ($codigoLimpo !== '') {
+            $query .= '&codigo=' . $codigoLimpo;
         }
     }
 
-    header('Location: ' . $destino . '?' . $query);
+    header('Location: ../FrontEnd/php/agendamento.php?' . $query);
     exit;
 }
 
 function existeConflitoHorario(
     PDO $pdo,
-    string $dataSql,
-    int $hora,
-    int $minuto,
+    DateTime $dataObj,
+    DateTime $horaObj,
     ?int $ignorarPk = null
 ): bool {
-    $sql = "SELECT pk_agendamento
+    $ano = (int) $dataObj->format('Y');
+    $mes = (int) $dataObj->format('m');
+    $dia = (int) $dataObj->format('d');
+    $horaAlvo = $horaObj->format('H:i');
+
+    $sql = "SELECT pk_agendamento, hora_marcada, status
             FROM agendamento
-            WHERE DATE(data_marcada) = CAST(? AS DATE)
-              AND HOUR(hora_marcada) = ?
-              AND MINUTE(hora_marcada) = ?
-              AND (status IS NULL OR status <> 'Cancelado')";
-    $params = [$dataSql, $hora, $minuto];
-
-    if ($ignorarPk !== null) {
-        $sql .= " AND pk_agendamento <> ?";
-        $params[] = $ignorarPk;
-    }
-
-    $sql .= " LIMIT 1 FOR UPDATE";
+            WHERE YEAR(data_marcada) = ?
+              AND MONTH(data_marcada) = ?
+              AND DAY(data_marcada) = ?
+            FOR UPDATE";
 
     $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
+    $stmt->execute([$ano, $mes, $dia]);
+    $registros = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    return (bool) $stmt->fetchColumn();
+    foreach ($registros as $reg) {
+        if ($ignorarPk !== null && (int) $reg['pk_agendamento'] === $ignorarPk) {
+            continue;
+        }
+
+        $statusReg = strtolower(trim((string) ($reg['status'] ?? '')));
+        if ($statusReg === 'cancelado') {
+            continue;
+        }
+
+        $horaReg = substr(trim((string) ($reg['hora_marcada'] ?? '')), 0, 5);
+        if ($horaReg === $horaAlvo) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 $input = $_POST;
@@ -110,7 +114,7 @@ if ($metodo === 'GET') {
             date('c') . " | EXCECAO READ: " . $e->getMessage() . PHP_EOL,
             FILE_APPEND
         );
-        responder(false, ['erro' => 'Erro ao listar agendamentos.'], 500);
+        responder(false, ['codigo' => 'erro', 'erro' => 'Erro ao listar agendamentos.'], 500);
     }
 }
 
@@ -118,7 +122,7 @@ if ($metodo === 'DELETE' || $acao === 'deletar' || $acao === 'excluir') {
     $pk = $input['pk_agendamento'] ?? $input['id'] ?? $_GET['id'] ?? '';
 
     if (!pk_validada($pk)) {
-        responder(false, ['erro' => 'ID de agendamento inválido.'], 400);
+        responder(false, ['codigo' => 'invalidos', 'erro' => 'ID de agendamento inválido.'], 400);
     }
 
     try {
@@ -140,7 +144,7 @@ if ($metodo === 'DELETE' || $acao === 'deletar' || $acao === 'excluir') {
             date('c') . " | EXCECAO DELETE: " . $e->getMessage() . PHP_EOL,
             FILE_APPEND
         );
-        responder(false, ['erro' => 'Erro ao deletar agendamento.'], 500);
+        responder(false, ['codigo' => 'erro', 'erro' => 'Erro ao deletar agendamento.'], 500);
     }
 }
 
@@ -149,13 +153,13 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
     $status = trim((string) ($input['status'] ?? ''));
 
     if (!pk_validada($pk) || !status_validado($status, true)) {
-        responder(false, ['erro' => 'ID ou status inválido.'], 400);
+        responder(false, ['codigo' => 'invalidos', 'erro' => 'ID ou status inválido.'], 400);
     }
 
     try {
         $pdo->beginTransaction();
 
-        if ($status !== 'Cancelado') {
+        if (strtolower($status) !== 'cancelado') {
             $stmtAtual = $pdo->prepare(
                 "SELECT data_marcada, hora_marcada
                  FROM agendamento
@@ -167,17 +171,16 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
 
             if (!$atual) {
                 $pdo->rollBack();
-                responder(false, ['erro' => 'Agendamento não encontrado.'], 404);
+                responder(false, ['codigo' => 'nao_encontrado', 'erro' => 'Agendamento não encontrado.'], 404);
             }
 
-            $dataAtual = substr((string) $atual['data_marcada'], 0, 10);
+            $dataAtualObj = new DateTime((string) $atual['data_marcada']);
             $horaAtualObj = new DateTime((string) $atual['hora_marcada']);
-            $horaInt = (int) $horaAtualObj->format('H');
-            $minutoInt = (int) $horaAtualObj->format('i');
 
-            if (existeConflitoHorario($pdo, $dataAtual, $horaInt, $minutoInt, (int) $pk)) {
+            if (existeConflitoHorario($pdo, $dataAtualObj, $horaAtualObj, (int) $pk)) {
                 $pdo->rollBack();
                 responder(false, [
+                    'codigo' => 'conflito',
                     'erro' => 'Já existe outro agendamento ativo nesta data e horário.',
                 ], 409);
             }
@@ -196,7 +199,7 @@ if ($acao === 'atualizar_status' || $acao === 'status') {
             date('c') . " | EXCECAO STATUS: " . $e->getMessage() . PHP_EOL,
             FILE_APPEND
         );
-        responder(false, ['erro' => 'Erro ao atualizar status.'], 500);
+        responder(false, ['codigo' => 'erro', 'erro' => 'Erro ao atualizar status.'], 500);
     }
 }
 
@@ -263,6 +266,7 @@ if (!$agendamento_valido) {
     if (!$res_pk)          $erros[] = 'pk_agendamento';
 
     responder(false, [
+        'codigo' => 'invalidos',
         'erro'   => 'Dados inválidos: ' . implode(', ', $erros),
         'campos' => $erros,
     ], 400);
@@ -276,28 +280,14 @@ try {
 
     $dataObj = new DateTime($data_marcada);
     $horaObj = new DateTime($hora_marcada);
-    $dataSql = $dataObj->format('Y-m-d');
-    $horaInt = (int) $horaObj->format('H');
-    $minutoInt = (int) $horaObj->format('i');
     $statusFinal = $status !== '' ? $status : 'Agendado';
 
-    if ($statusFinal !== 'Cancelado') {
+    if (strtolower($statusFinal) !== 'cancelado') {
         $ignorarPk = $ehUpdate ? (int) $pk_agendamento : null;
-        $conflito = existeConflitoHorario($pdo, $dataSql, $horaInt, $minutoInt, $ignorarPk);
-
-        file_put_contents(
-            __DIR__ . '/debug_agendamento.log',
-            date('c') . " | CONFLITO_CHECK: " . json_encode([
-                'data'     => $dataSql,
-                'hora'     => sprintf('%02d:%02d', $horaInt, $minutoInt),
-                'conflito' => $conflito,
-            ]) . PHP_EOL,
-            FILE_APPEND
-        );
-
-        if ($conflito) {
+        if (existeConflitoHorario($pdo, $dataObj, $horaObj, $ignorarPk)) {
             $pdo->rollBack();
             responder(false, [
+                'codigo' => 'conflito',
                 'erro' => 'Já existe um agendamento marcado para esta data e horário.',
             ], 409);
         }
@@ -341,29 +331,28 @@ try {
 
     if ((string) $e->getCode() === '23000' && str_contains($e->getMessage(), '1062')) {
         responder(false, [
+            'codigo' => 'conflito',
             'erro' => 'Já existe um agendamento marcado para esta data e horário.',
         ], 409);
     }
 
-    $mensagem = "EXCECAO PDO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine();
     file_put_contents(
         __DIR__ . '/debug_agendamento.log',
-        date('c') . " | " . $mensagem . PHP_EOL,
+        date('c') . " | EXCECAO PDO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine() . PHP_EOL,
         FILE_APPEND
     );
 
-    responder(false, ['erro' => 'Erro ao salvar o agendamento no banco de dados.'], 500);
+    responder(false, ['codigo' => 'erro', 'erro' => 'Erro ao salvar o agendamento.'], 500);
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }
 
-    $mensagem = "EXCECAO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine();
     file_put_contents(
         __DIR__ . '/debug_agendamento.log',
-        date('c') . " | " . $mensagem . PHP_EOL,
+        date('c') . " | EXCECAO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine() . PHP_EOL,
         FILE_APPEND
     );
 
-    responder(false, ['erro' => 'Erro ao salvar o agendamento no banco de dados.'], 500);
+    responder(false, ['codigo' => 'erro', 'erro' => 'Erro ao salvar o agendamento.'], 500);
 }

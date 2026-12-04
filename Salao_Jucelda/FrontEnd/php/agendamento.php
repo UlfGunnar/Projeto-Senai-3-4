@@ -102,10 +102,16 @@ try {
 		</form>
 	</main>
 
-	<script>
+<script>
 		const form = document.querySelector('form');
 		const aviso = document.getElementById('mensagem-retorno');
 		const btnSubmit = form.querySelector('button[type="submit"]');
+
+		const mensagensPorCodigo = {
+			conflito: 'Já existe um agendamento marcado para esta data e horário.',
+			invalidos: 'Verifique os dados informados.',
+			erro: 'Erro ao salvar o agendamento. Tente novamente.'
+		};
 
 		function mostrarAviso(sucesso, texto) {
 			aviso.textContent = texto;
@@ -136,7 +142,6 @@ try {
 					dados = JSON.parse(textoBruto);
 				} catch {
 					mostrarAviso(false, 'Erro inesperado no servidor (HTTP ' + resposta.status + ').');
-					console.error('Resposta não-JSON:', textoBruto);
 					return;
 				}
 
@@ -148,7 +153,6 @@ try {
 				}
 			} catch (erro) {
 				mostrarAviso(false, 'Não foi possível conectar ao servidor.');
-				console.error(erro);
 			} finally {
 				btnSubmit.disabled = false;
 			}
@@ -158,7 +162,9 @@ try {
 		if (params.get('sucesso') === '1') {
 			mostrarAviso(true, 'Agendamento criado com sucesso!');
 		} else if (params.get('sucesso') === '0') {
-			mostrarAviso(false, 'Erro ao salvar agendamento: ' + (params.get('erro') || 'Verifique os dados informados.'));
+			const codigo = params.get('codigo');
+			const erro = mensagensPorCodigo[codigo] || params.get('erro') || 'Verifique os dados informados.';
+			mostrarAviso(false, 'Erro ao salvar agendamento: ' + erro);
 		}
 	</script>
 </body>
