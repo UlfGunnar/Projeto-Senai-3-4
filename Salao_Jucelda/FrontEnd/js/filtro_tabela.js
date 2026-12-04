@@ -37,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => { //só executa após do HTM
 		linhas.forEach((linha, i) => {
 			const mostra = termos.every((t) => indices[i].includes(t));
 			linha.hidden = !mostra; //se não achar a linha ele fica escondido
+			el.style.display = mostra ? '' : 'none';
 			if (mostra) visiveis++;
 		});
 
