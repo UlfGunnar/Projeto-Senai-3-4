@@ -53,10 +53,13 @@ function responder(bool $sucesso, array $dados = [], int $statusHttp = 200): voi
 function existeConflitoHorario(
     PDO $pdo,
     string $dataSql,
-    int $hora,
-    int $minuto,
+    string $horaCurta,
     ?int $ignorarPk = null
 ): bool {
+    $partesHora = explode(':', $horaCurta);
+    $hora = (int) ($partesHora[0] ?? 0);
+    $minuto = (int) ($partesHora[1] ?? 0);
+
     $sql = "SELECT pk_agendamento
             FROM agendamento
             WHERE DATE(data_marcada) = ?
@@ -365,5 +368,5 @@ try {
         FILE_APPEND
     );
 
-    responder(false, ['erro' => 'Erro inesperado ao processar o agendamento.'], 500);
+    responder(false, ['erro' => 'Erro ao salvar o agendamento no banco de dados.'], 500);
 }

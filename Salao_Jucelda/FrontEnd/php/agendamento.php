@@ -103,18 +103,62 @@ try {
 	</main>
 
 	<script>
-		const params = new URLSearchParams(window.location.search);
+		const form = document.querySelector('form');
 		const aviso = document.getElementById('mensagem-retorno');
+		const btnSubmit = form.querySelector('button[type="submit"]');
 
+		function mostrarAviso(sucesso, texto) {
+			aviso.textContent = texto;
+			aviso.className = sucesso ? 'mensagem-sucesso' : 'mensagem-erro';
+			aviso.hidden = false;
+			aviso.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		}
+
+		form.addEventListener('submit', async (evento) => {
+			evento.preventDefault();
+			aviso.hidden = true;
+			btnSubmit.disabled = true;
+
+			try {
+				const resposta = await fetch(form.action, {
+					method: 'POST',
+					headers: {
+						'Accept': 'application/json',
+						'X-Requested-With': 'XMLHttpRequest'
+					},
+					body: new FormData(form)
+				});
+
+				const textoBruto = await resposta.text();
+				let dados;
+
+				try {
+					dados = JSON.parse(textoBruto);
+				} catch {
+					mostrarAviso(false, 'Erro inesperado no servidor (HTTP ' + resposta.status + ').');
+					console.error('Resposta não-JSON:', textoBruto);
+					return;
+				}
+
+				if (dados.sucesso) {
+					mostrarAviso(true, dados.mensagem || 'Agendamento criado com sucesso!');
+					form.reset();
+				} else {
+					mostrarAviso(false, 'Erro ao salvar agendamento: ' + (dados.erro || 'Verifique os dados informados.'));
+				}
+			} catch (erro) {
+				mostrarAviso(false, 'Não foi possível conectar ao servidor.');
+				console.error(erro);
+			} finally {
+				btnSubmit.disabled = false;
+			}
+		});
+
+		const params = new URLSearchParams(window.location.search);
 		if (params.get('sucesso') === '1') {
-			aviso.textContent = 'Agendamento criado com sucesso!';
-			aviso.className = 'mensagem-sucesso';
-			aviso.hidden = false;
+			mostrarAviso(true, 'Agendamento criado com sucesso!');
 		} else if (params.get('sucesso') === '0') {
-			const erro = params.get('erro') || 'Verifique os dados informados.';
-			aviso.textContent = 'Erro ao salvar agendamento: ' + erro;
-			aviso.className = 'mensagem-erro';
-			aviso.hidden = false;
+			mostrarAviso(false, 'Erro ao salvar agendamento: ' + (params.get('erro') || 'Verifique os dados informados.'));
 		}
 	</script>
 </body>
