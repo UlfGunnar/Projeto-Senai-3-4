@@ -162,7 +162,7 @@ try {
 
     <dialog id="modal-editar-despesa" class="modal-editar" aria-labelledby="titulo-editar">
         <h3 id="titulo-editar">Editar Despesa</h3>
-        <form id="form-editar-despesa" action="../../backend/Actions/atualizar_despesa.php" method="post">
+        <form id="form-editar-despesa" action="../../PDO/despesa/atualizar_despesa.php" method="post">
             <input type="hidden" name="pk_despesa" id="edit-pk_despesa">
 
             <div>
