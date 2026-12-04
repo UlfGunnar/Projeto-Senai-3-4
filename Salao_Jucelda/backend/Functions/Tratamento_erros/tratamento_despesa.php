@@ -24,9 +24,9 @@
         }
 
         $texto = trim($categoria);
-        $tamanho = function_exists('mb_strlen')
+        $tamanho = function_exists('mb_strlen')  
             ? mb_strlen($texto, 'UTF-8')
-            : strlen($texto);
+            : strlen($texto); //Plano B caso a função deixe de existir, mas irá conta palavras com ascento como 2 bytes
 
         return $tamanho >= 1 && $tamanho <= 100;
     }

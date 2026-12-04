@@ -220,6 +220,7 @@ try {
         const modalEditar = document.getElementById('modal-editar-despesa');
         const formEditar = document.getElementById('form-editar-despesa');
 
+        //abre o modal com os dados da linha selecionada
         document.querySelectorAll('.btn-editar').forEach((btn) => {
             btn.addEventListener('click', () => {
                 document.getElementById('edit-pk_despesa').value    = btn.dataset.id;
@@ -238,6 +239,7 @@ try {
             modalEditar.close();
         });
 
+        //validações antes de enviar os dados para atualzar
         formEditar.addEventListener('submit', (evento) => {
             const nome  = document.getElementById('edit-nome_produto').value.trim();
             const preco = document.getElementById('edit-preco').value.trim();

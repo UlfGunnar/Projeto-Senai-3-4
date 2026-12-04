@@ -3,7 +3,7 @@
     require __DIR__ . "/conexao.php";
 
     try {
-        $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int) $_GET['ano'] : null;
+        $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int) $_GET['ano'] : null; //se existir e tiver valores de 0 a 9 -> true
 
         $sql = "SELECT COUNT(pk_agendamento)             AS total_clientes,
                        DATE_FORMAT(data_marcada, '%Y/%m') AS ano_mes

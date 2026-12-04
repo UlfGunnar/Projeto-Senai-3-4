@@ -1,11 +1,11 @@
 <?php
 
-require_once 'config.php';
+require_once __DIR__ . 'config.php';
 
-ini_set('display_errors', 0);
-ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/debug_servicos.log');
-error_reporting(E_ALL);
+ini_set('display_errors', 0); //não mostra o erro na tela
+ini_set('log_errors', 1); //aceita gravação de logs
+ini_set('error_log', __DIR__ . '/debug_servicos.log'); // aonde serão gravados os logs
+error_reporting(E_ALL); //captura todo o tipo de erro 
 
 try {
 

@@ -24,7 +24,7 @@
                 trim($tempo_estimado),
                 (float) str_replace(',', '.', $valor)
             );
-        } catch (Throwable $e) {
+        } catch (Throwable $e) { //captura todo o tipo de erro (PDO e sintaxe)
             file_put_contents(
                 __DIR__ . '/debug_servico.log',
                 date('c') . " | EXCECAO: " . $e->getMessage() . " em " . $e->getFile() . ":" . $e->getLine() . PHP_EOL,

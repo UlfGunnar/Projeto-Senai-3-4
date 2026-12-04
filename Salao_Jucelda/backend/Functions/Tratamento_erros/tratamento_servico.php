@@ -6,7 +6,7 @@
 
     function tratamento_tempo_estimado($tempo) {
         $tempo = trim($tempo);
-        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', $tempo)) {
+        if (!preg_match('/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', $tempo)) { //checa se está no formato hh:mm ou hh:mm:ss
             return false;
         }
         return !in_array($tempo, ['00:00', '00:00:00'], true);

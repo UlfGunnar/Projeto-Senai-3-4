@@ -140,7 +140,7 @@ $observacao       = trim((string) ($input['observacao'] ?? ''));
 $ehUpdate = ($metodo === 'PUT' || $acao === 'atualizar' || $pk_agendamento !== '');
 
 $res_cliente     = nome_cliente_validado($nome_cliente);
-$res_servico     = nome_servico_validado($nome_servico);
+//$res_servico     = nome_servico_validado($nome_servico);
 $res_funcionario = nome_funcionario_validado($nome_funcionario);
 $res_data        = data_validada($data_marcada, !$ehUpdate);
 $res_hora        = hora_validada($hora_marcada);
@@ -150,7 +150,7 @@ $res_observacao  = observacao_validada($observacao);
 $res_pk          = !$ehUpdate || pk_validada($pk_agendamento);
 
 $agendamento_valido = $res_cliente
-    && $res_servico
+ //   && $res_servico
     && $res_funcionario
     && $res_data
     && $res_hora
@@ -162,7 +162,7 @@ $agendamento_valido = $res_cliente
 if (!$agendamento_valido) {
     $erros = [];
     if (!$res_cliente)     $erros[] = 'nome_cliente';
-    if (!$res_servico)     $erros[] = 'servico';
+ //   if (!$res_servico)     $erros[] = 'servico';
     if (!$res_funcionario) $erros[] = 'funcionario';
     if (!$res_data)        $erros[] = 'data_marcada';
     if (!$res_hora)        $erros[] = 'hora_marcada';

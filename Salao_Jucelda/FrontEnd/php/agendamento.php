@@ -71,8 +71,8 @@ try {
 				<label for="funcionario">Funcionário que irá atender</label>
 				<select id="funcionario" name="funcionario" required>
 					<option value="">Selecione um funcionário</option>
-					<option value="1">Mãe do Igor</option>
-					<option value="2">Pai do Igor</option>
+					<option value="1">Jucelda Maria da Silva</option>
+					<option value="2">Rodinei Doartes Flores</option>
 				</select>
 			</div>
 			<div>
@@ -120,10 +120,10 @@ try {
 			aviso.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 		}
 
-		form.addEventListener('submit', async (evento) => {
+		form.addEventListener('submit', async (evento) => { 
 			evento.preventDefault();
 			aviso.hidden = true;
-			btnSubmit.disabled = true;
+			btnSubmit.disabled = true; //desabilita o botão para evitar botão duplo
 
 			try {
 				const resposta = await fetch(form.action, {
@@ -158,6 +158,7 @@ try {
 			}
 		});
 
+		//exibe msg de acordo com a variável sucesso da URL
 		const params = new URLSearchParams(window.location.search);
 		if (params.get('sucesso') === '1') {
 			mostrarAviso(true, 'Agendamento criado com sucesso!');

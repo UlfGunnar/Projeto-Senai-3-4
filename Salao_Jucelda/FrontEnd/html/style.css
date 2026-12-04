@@ -957,3 +957,19 @@ tr[hidden] {
 .data-table td {
 	text-align: left !important;
 }
+
+
+.appointment-card[hidden] {
+			display: none;
+		}
+
+		.filtros-listagem {
+			display: flex;
+			gap: 0.75rem;
+			flex-wrap: wrap;
+			margin: 1rem 0;
+		}
+
+		.filtros-listagem input[type="search"] {
+			flex: 1 1 260px;
+		}

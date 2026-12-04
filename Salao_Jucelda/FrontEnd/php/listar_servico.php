@@ -154,6 +154,7 @@ try {
     <script>
         const modalEditar = document.getElementById('modal-editar-servico');
 
+        //modal de edição
         document.querySelectorAll('.btn-editar').forEach((btn) => {
             btn.addEventListener('click', () => {
                 document.getElementById('edit-pk_servico').value     = btn.dataset.id;

@@ -7,7 +7,7 @@ function nome_cliente_validado(string $nome_cliente): bool {
         return false;
     }
 
-    if (!preg_match("/^[\p{L}\s'-]+$/u", $nome_cliente)) {
+    if (!preg_match("/^[\p{L}\s'-]+$/u", $nome_cliente)) { //checa se o nome possui apenas letras, espaços e se possui algum caracter usando a UTF-8
         return false;
     }
 
@@ -19,10 +19,12 @@ function nome_funcionario_validado(string $nome_funcionario): bool {
     return $id !== false && $id > 0;
 }
 
+/*
 function nome_servico_validado(string $nome_servico): bool {
     $servicos_permitidos = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
     return in_array(trim($nome_servico), $servicos_permitidos, true);
 }
+*/
 
 function data_validada(string $data_marcada, bool $bloquear_passado = true): bool {
     $data_marcada = trim($data_marcada);

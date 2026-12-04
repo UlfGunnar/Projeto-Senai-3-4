@@ -97,12 +97,12 @@
         btnOk.addEventListener('click', () => dialog.close());
 
         function abrirPopup(tipo, titulo, mensagens) {
-            dialog.classList.remove('sucesso', 'erro');
+            dialog.classList.remove('sucesso', 'erro'); //sucesso = verde | erro = vermelho
             dialog.classList.add(tipo);
             tituloEl.textContent = titulo;
             corpoEl.innerHTML = '';
 
-            const lista = Array.isArray(mensagens)
+            const lista = Array.isArray(mensagens) //usa o array de validação ou monta com as mensagem da URL
                 ? mensagens
                 : String(mensagens || '').split('|').map((m) => m.trim()).filter(Boolean);
 

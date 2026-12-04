@@ -1,10 +1,10 @@
 <?php 
     Header("Content-Type: application/json; charset=utf-8");
-    require "conexao.php";
+    require __DIR__ . "conexao.php";
 
     $ano = isset($_GET['ano']) && $_GET['ano'] !== '' ? (int) $_GET['ano'] : null;
 
-    function total(PDO $pdo, string $sql, ?int $ano): float {
+    function total(PDO $pdo, string $sql, ?int $ano): float { //função para verificar se executa a query com filtro 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($ano ? [$ano] : []);
         return (float) $stmt->fetchColumn();
