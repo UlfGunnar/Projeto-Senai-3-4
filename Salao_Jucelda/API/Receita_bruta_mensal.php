@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
-require __DIR__ . "conexao.php";
+require __DIR__ . "/conexao.php";
 
 try {
     $ano = isset($_GET['ano']) && ctype_digit($_GET['ano']) ? (int)$_GET['ano'] : null;

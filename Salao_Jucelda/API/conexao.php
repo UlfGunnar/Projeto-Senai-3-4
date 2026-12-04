@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . 'config.php';
+require_once __DIR__ . '/config.php';
 
 ini_set('display_errors', 0); //não mostra o erro na tela
 ini_set('log_errors', 1); //aceita gravação de logs
